@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coppell High School | Cowboys Portal</title>
+    <style>
+        :root {
+            --chs-red: #990000;
+            --chs-dark: #0f172a;
+            --chs-bg: #f8fafc;
+            --chs-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--chs-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: var(--chs-card);
+            border-bottom: 2px solid var(--chs-red);
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--chs-red);
+        }
+
+        .school-logo {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: white;
+            background: var(--chs-red);
+        }
+
+        /* Hero Section */
+        header.hero {
+            background: linear-gradient(135deg, var(--chs-dark), #1e293b);
+            color: white;
+            text-align: center;
+            padding: 4rem 1.5rem;
+        }
+
+        header.hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            margin-bottom: 1rem;
+        }
+
+        header.hero span {
+            color: #ef4444;
+        }
+
+        header.hero p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Container & Tabs View Switching */
+        .container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--chs-dark);
+            border-left: 4px solid var(--chs-red);
+            padding-left: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--chs-card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            color: var(--chs-red);
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--chs-red);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--chs-dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2.5rem;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--chs-red);
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo-area">
+            <img src="cowboys-logo.png" alt="Coppell High School Cowboys Logo" class="school-logo">
+            <span>Coppell High School</span>
+        </div>
+        <div class="nav-links">
+            <a class="nav-link active" onclick="switchTab('events')">Events & Calendar</a>
+            <a class="nav-link" onclick="switchTab('student-life')">Student Life & Clubs</a>
+            <a class="nav-link" onclick="switchTab('courses')">Course Catalog</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Welcome to <span>Coppell High School</span></h1>
+        <p>Official student portal for Coppell ISD Cowboys. Explore upcoming campus events, student organizations, and academic courses.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- TAB 1: EVENTS & CALENDAR -->
+        <div id="events" class="tab-content active">
+            <h2 class="section-title">📅 Upcoming Campus Events</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="badge">Theater Arts</span>
+                    <h3>Spring Musical: "The Alchemist's Apprentice"</h3>
+                    <p><strong>Date & Time:</strong> April 12 - 14 at 7:00 PM</p>
+                    <p>Join the CHS Theater department in the main auditorium for our annual spring stage production.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Athletics</span>
+                    <h3>Cowboys Varsity Football vs. Rival</h3>
+                    <p><strong>Date & Time:</strong> Friday Night at 7:30 PM</p>
+                    <p>Come out to Buddy Echols Field to support our varsity football team under the Friday night lights!</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Athletics</span>
+                    <h3>CHS Arena Basketball Showcase</h3>
+                    <p><strong>Date & Time:</strong> Tuesday at 6:00 PM</p>
+                    <p>District home game at the main campus arena. Wear your red and black to show your Cowboy spirit!</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Technology / TSA</span>
+                    <h3>TSA State Competition Send-Off</h3>
+                    <p><strong>Date & Time:</strong> Next Wednesday After School</p>
+                    <p>Mandatory final project review and state conference briefing for all qualifying web design and engineering members in Room 214.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: STUDENT LIFE & CLUBS -->
+        <div id="student-life" class="tab-content">
+            <h2 class="section-title">⭐ Student Life & Organizations</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="badge">Leadership</span>
+                    <h3>Student Council (STUCO)</h3>
+                    <p>Organizes campus spirit weeks, homecoming dances, and community charitable food drives.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Honor Society</span>
+                    <h3>National Honor Society (NHS)</h3>
+                    <p>Dedicated to scholarship, service, leadership, and character, providing peer tutoring across all grade levels.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">STEM / Engineering</span>
+                    <h3>Technology Student Association (TSA)</h3>
+                    <p>Empowering students through competitive STEM events, web design challenges, and leadership development conferences.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Fine Arts</span>
+                    <h3>Cowboy Marching Band & Guard</h3>
+                    <p>Award-winning musical ensemble performing at football games, regional contests, and community parades.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: COURSE CATALOG -->
+        <div id="courses" class="tab-content">
+            <h2 class="section-title">📚 Academic Course Catalog</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="badge">STEM & Computers</span>
+                    <h3>AP Computer Science & Web Design</h3>
+                    <p>Learn advanced programming logic, object-oriented principles, HTML5, CSS3, and modern web application development.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Humanities</span>
+                    <h3>AP English Literature & Composition</h3>
+                    <p>Rigorous analysis of complex literary works, critical essay composition, and advanced rhetorical strategies.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Science</span>
+                    <h3>AP Physics & Environmental Science</h3>
+                    <p>Hands-on laboratory experimentation, mechanics, thermodynamics, and ecological system dynamics.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Fine Arts</span>
+                    <h3>Digital Art & Graphic Design</h3>
+                    <p>Master vector illustration, UI/UX interface design, color theory, and digital portfolio creation.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Coppell High School | Coppell Independent School District (CISD)</p>
+        <p>Texas TSA High School Webpage Design Competition Project (HP22001)</p>
+    </footer>
+
+    <!-- JavaScript for Tab Switching -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all nav links
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => link.classList.remove('active'));
+
+            // Show target tab
+            document.getElementById(tabId).classList.add('active');
+
+            // Highlight clicked nav link
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

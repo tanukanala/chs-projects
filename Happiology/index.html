@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Document metadata controls browser decoding and responsive layout.
+        UTF-8 permits punctuation such as em dashes and en dashes in the research
+        copy, while the viewport declaration makes 100dvh/100vw-based CSS respond
+        to the actual mobile or desktop display instead of a fixed layout.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPIOLOGY: THE SCIENCE OF HAPPINESS</title>
+
+    <style>
+        /*
+         * Reusable visual tokens.
+         * These variables keep panel glass effects, primary text, muted text,
+         * and glow colors consistent across buttons, cards, and detail panels.
+         * Changing a token here updates every declaration that references it.
+         */
+        :root {
+            --card-bg: rgba(255, 255, 255, 0.62);
+            --glass-border: rgba(255, 255, 255, 0.82);
+            --text-main: #1e3a8a;
+            --text-muted: #64748b;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+        }
+
+        /*
+         * Global reset and font baseline.
+         * box-sizing: border-box makes explicit widths include padding and borders,
+         * preventing circular and panel layouts from growing unexpectedly.
+         */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /*
+         * Full-viewport page shell.
+         * Radial gradients supply the atmospheric background, dvh units support
+         * mobile browser chrome, and overflow:hidden prevents document scrolling.
+         * The header and dashboard remain vertically organized in this flex column.
+         */
+        body {
+            background:
+                radial-gradient(ellipse at 18% 18%, rgba(56, 189, 248, 0.2), transparent 38%),
+                radial-gradient(ellipse at 82% 78%, rgba(129, 140, 248, 0.16), transparent 42%),
+                linear-gradient(135deg, #edf4fa, #f8fbff);
+            color: var(--text-main);
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: hidden;
+            padding: clamp(12px, 3vh, 24px) 16px;
+        }
+
+        /*
+         * Page title region.
+         * flex:0 0 auto prevents the header from shrinking, while clamp() keeps
+         * the title and subtitle legible across narrow phones and desktops.
+         */
+        header {
+            text-align: center;
+            margin-bottom: clamp(8px, 2vh, 14px);
+            flex: 0 0 auto;
+        }
+
+        h1 {
+            font-size: clamp(1.7rem, 6vw, 2rem);
+            color: var(--text-main);
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: clamp(0.8rem, 3.5vw, 0.9rem);
+        }
+
+        /*
+         * Three-column interactive dashboard.
+         * Columns one and three contain left/right content panels; the center
+         * column owns the circular universe. minmax() lets side panels shrink
+         * before the central network loses usable size.
+         */
+        .dashboard {
+            width: min(1320px, 100%);
+            flex: 1 1 auto;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) minmax(0, 550px) minmax(220px, 1fr);
+            align-items: center;
+            gap: clamp(12px, 2vw, 24px);
+        }
+
+        /* --- RADIAL UNIVERSE CONTAINER --- */
+        /*
+         * Positioned square coordinate system for the SVG connector lines and
+         * absolutely positioned factor bubbles. container-type enables cqi units
+         * in the bubble text while grid-row and grid-column pin it in the center.
+         */
+        .universe-container {
+            width: min(100%, 550px, calc(100dvh - 160px));
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex: 0 0 auto;
+            container-type: inline-size;
+            justify-self: center;
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        /*
+         * Shared style for dynamic left and right detail/practice panels.
+         * The glass-like panel becomes fully hidden until JavaScript chooses a side
+         * and unhides it. overflow-y provides independent panel scrolling.
+         */
+        .factor-panel {
+            width: 100%;
+            height: min(550px, 100%);
+            min-height: 0;
+            align-self: center;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 12px 32px rgba(30, 58, 138, 0.08);
+            color: var(--text-main);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+        }
+
+        .factor-panel[hidden] {
+            display: none;
+        }
+
+        /*
+         * Grid placement for the two surrounding columns.
+         * JavaScript inserts content into the appropriate existing panel instead
+         * of moving DOM nodes, so these classes only control horizontal placement.
+         */
+        .factor-panel--left {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .factor-panel--right {
+            grid-column: 3;
+            grid-row: 1;
+        }
+
+        /*
+         * Sticky panel header.
+         * The factor name, weight, and close control remain visible while the
+         * article beneath it scrolls. backdrop-filter reinforces readability over
+         * the translucent content.
+         */
+        .panel-heading {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 18px 20px 14px;
+            background: var(--card-bg);
+            border-bottom: 1px solid #e2e8f0;
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+        }
+
+        /*
+         * Uppercase factor label and project-weight metadata.
+         * These small pieces establish hierarchy before the larger article title.
+         */
+        .panel-kicker {
+            color: #0284c7;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .panel-weight {
+            margin-top: 4px;
+            font-size: 0.8rem;
+        }
+
+        /*
+         * Circular close control.
+         * The fixed 32px target is large enough for pointer use and has explicit
+         * hover/focus styling. JavaScript attaches the close behavior after markup
+         * is generated.
+         */
+        .panel-close {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 auto;
+            border: 1px solid #dbeafe;
+            border-radius: 50%;
+            background: #f0f9ff;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .panel-close:hover,
+        .panel-close:focus-visible {
+            border-color: #38bdf8;
+            outline: 2px solid #7dd3fc;
+            outline-offset: 2px;
+        }
+
+        /*
+         * Dynamic research article typography.
+         * Headings establish section hierarchy, while the lead and body copy use
+         * separate readability-focused colors and line heights.
+         */
+        .panel-content {
+            padding: 20px;
+        }
+
+        .panel-content h2 {
+            margin-bottom: 10px;
+            font-size: clamp(1.15rem, 2vw, 1.4rem);
+            line-height: 1.25;
+        }
+
+        .panel-content h3 {
+            margin: 20px 0 6px;
+            font-size: 0.95rem;
+        }
+
+        .panel-content p {
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        .panel-lead {
+            color: #334155;
+        }
+
+        /*
+         * Research caveat callout.
+         * The left border visually identifies an important limitation or
+         * interpretation warning separate from the main explanatory sections.
+         */
+        .panel-note {
+            margin-top: 20px;
+            padding: 12px;
+            border-left: 3px solid #38bdf8;
+            border-radius: 0 10px 10px 0;
+            background: #f0f9ff;
+            font-size: 0.82rem !important;
+        }
+
+        .panel-source {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.78rem !important;
+        }
+
+        .panel-source a {
+            color: #0369a1;
+            font-weight: 700;
+        }
+
+        /*
+         * Resource-list presentation.
+         * External research links use compact descriptions and a thin accent border
+         * so several references remain scannable inside the scrollable panel.
+         */
+        .panel-resources {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .panel-resources h3 {
+            margin: 0 0 10px;
+            font-size: 0.9rem;
+        }
+
+        .panel-resources ul {
+            display: grid;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .panel-resources li {
+            padding-left: 10px;
+            border-left: 2px solid #bae6fd;
+        }
+
+        .panel-resources a {
+            color: #0369a1;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .panel-resources p {
+            margin-top: 3px;
+            color: var(--text-muted);
+            font-size: 0.78rem !important;
+        }
+
+        /*
+         * Practice-card list and card shell.
+         * Cards are stacked with a small gap, and overflow:hidden keeps pseudo-
+         * element indicators and hover states inside their rounded boundaries.
+         */
+        .practice-list {
+            display: grid;
+            gap: 10px;
+            padding: 14px;
+        }
+
+        .practice-card {
+            overflow: hidden;
+            border: 1px solid rgba(186, 230, 253, 0.9);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.54);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.05);
+        }
+
+        /*
+         * Accessible practice toggle.
+         * The full-width button contains the title and action. Right padding reserves
+         * room for the +/- pseudo-element, whose glyph mirrors aria-expanded state
+         * and tells sighted users whether details are open.
+         */
+        .practice-toggle {
+            position: relative;
+            display: grid;
+            width: 100%;
+            gap: 7px;
+            padding: 14px 36px 14px 14px;
+            border: 0;
+            background: transparent;
+            color: var(--text-main);
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .practice-toggle::after {
+            content: "+";
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            color: #0284c7;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .practice-toggle[aria-expanded="true"]::after {
+            content: "\2212";
+        }
+
+        .practice-toggle:hover,
+        .practice-toggle:focus-visible,
+        .practice-toggle[aria-expanded="true"] {
+            background: rgba(224, 242, 254, 0.68);
+        }
+
+        .practice-toggle:focus-visible {
+            outline: 2px solid #0284c7;
+            outline-offset: -3px;
+        }
+
+        /*
+         * Practice title, suggested action, and expanded research detail hierarchy.
+         * Titles are strongest, actions are immediate instructions, and expanded
+         * explanatory copy remains smaller and lower contrast.
+         */
+        .practice-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .practice-action {
+            color: #475569;
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+
+        .practice-detail {
+            padding: 0 14px 14px;
+        }
+
+        .practice-detail p {
+            color: #475569;
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .practice-detail a {
+            display: inline-block;
+            margin-top: 9px;
+            color: #0369a1;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        /* Background SVG Connector Lines */
+        /*
+         * SVG network connection layer.
+         * This absolute overlay sits over the universe container but below the
+         * interactive controls. pointer-events:none keeps the lines from intercepting
+         * factor clicks or hover events.
+         */
+        .network-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .network-lines line {
+            stroke: #cbd5e1;
+            stroke-width: 2;
+            stroke-dasharray: 4; /* Gives it a sleek, technical dashed line look */
+            transition: stroke 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+        }
+
+        /*
+         * Active connector behavior.
+         * JavaScript adds is-active to the matching SVG line, creating a cyan glow
+         * and pulse that correspond with the selected factor button.
+         */
+        .network-lines line.is-active {
+            stroke: #0ea5e9;
+            stroke-width: 2;
+            stroke-dasharray: 4;
+            filter: drop-shadow(0 0 5px rgba(14, 165, 233, 0.9));
+            animation: connector-blink 1s ease-in-out infinite;
+        }
+
+        @keyframes connector-blink {
+            50% {
+                opacity: 0.25;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            /*
+             * Motion preference override:
+             * users who request reduced motion receive a stable active connector
+             * instead of the blinking opacity animation.
+             */
+            .network-lines line.is-active {
+                animation: none;
+            }
+        }
+
+        /* --- CENTRAL CORE --- */
+        /*
+         * Central "Human Brain" visual anchor.
+         * This is a decorative circle rather than a navigation button: it centers
+         * the network and gives the factor bubbles a focal point. Hover motion is
+         * purely visual and is separate from the JavaScript panel interactions.
+         */
+        .central-smile {
+            width: 28%;
+            height: 28%;
+            background-color: var(--card-bg);
+            border: 5px solid rgba(56, 189, 248, 0.82);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px var(--accent-glow);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 5;
+            position: relative;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .central-smile:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 45px rgba(56, 189, 248, 0.8);
+        }
+
+        .smile-icon {
+            width: 25%;
+            aspect-ratio: 1;
+            fill: #38bdf8;
+            transition: transform 0.5s ease;
+        }
+
+        .central-smile:hover .smile-icon {
+            transform: rotate(45deg);
+        }
+
+        .smile-text {
+            font-size: clamp(0.7rem, 2.4cqi, 0.85rem);
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 5px;
+        }
+
+        /* --- RADIAL ORBITING FACTOR BUBBLES --- */
+        /*
+         * Shared factor-button presentation.
+         * Every factor is a 20%-sized circular positioned control. Common styles
+         * handle glass effects, uppercase labels, hover/focus states, and active
+         * highlighting; individual classes below handle each bubble's placement.
+         */
+        .factor-btn {
+            appearance: none;
+            position: absolute;
+            width: 20%;
+            height: 20%;
+            background-color: var(--card-bg);
+            border: 3px solid rgba(186, 230, 253, 0.9);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-main);
+            font-family: inherit;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 5%;
+            box-shadow: 0 4px 15px rgba(186, 230, 253, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 5;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .factor-btn:hover,
+        .factor-btn:focus-visible {
+            transform: scale(1.1);
+            border-color: #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.7);
+            color: #0284c7;
+        }
+
+        .factor-btn:focus-visible {
+            outline: 3px solid #0284c7;
+            outline-offset: 3px;
+        }
+
+        .factor-btn.is-active,
+        .factor-btn.is-active:hover {
+            transform: scale(1.07);
+            border-color: #0284c7;
+            background-color: #f0f9ff;
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 0 26px rgba(56, 189, 248, 0.8);
+            color: #0369a1;
+        }
+
+        /* Uniform circles keep the factor network visually balanced. */
+        /*
+         * Radial factor positions and container-relative label sizing.
+         * Percentages use the square universe as a coordinate system, keeping the
+         * network proportional when the available viewport width changes. cqi
+         * units scale label type against the universe container itself.
+         */
+        .factor-economic {
+            top: 2.73%;
+            left: 37.27%;
+            font-size: clamp(0.48rem, 1.9cqi, 0.7rem);
+        }
+
+        .factor-psychological {
+            top: 20%;
+            right: 4.55%;
+            font-size: clamp(0.42rem, 1.9cqi, 0.68rem);
+        }
+
+        .factor-social {
+            bottom: 5.45%;
+            right: 11.82%;
+            font-size: clamp(0.48rem, 1.8cqi, 0.65rem);
+        }
+
+        .factor-biological {
+            bottom: 5.45%;
+            left: 11.82%;
+            font-size: clamp(0.48rem, 1.8cqi, 0.65rem);
+        }
+
+        .factor-ai {
+            top: 20%;
+            left: 4.55%;
+            font-size: clamp(0.48rem, 1.8cqi, 0.65rem);
+            border-color: #7dd3fc;
+        }
+
+        .factor-sub {
+            font-size: clamp(0.48rem, 1.75cqi, 0.6rem);
+            color: var(--text-muted);
+            margin-top: 2px;
+            font-weight: 600;
+        }
+
+        /*
+         * Mid-width dashboard adjustment.
+         * Side columns narrow before the universe column so the central network
+         * remains usable while both detail panels stay available.
+         */
+        @media (max-width: 1100px) {
+            .dashboard {
+                grid-template-columns: minmax(190px, 0.8fr) minmax(280px, 1.4fr) minmax(190px, 0.8fr);
+                gap: 8px;
+            }
+
+            .universe-container {
+                grid-column: 2;
+            }
+        }
+
+        @media (max-width: 850px) {
+            /*
+             * Compact/mobile layout:
+             * the universe occupies the first grid row and the left/right panels
+             * share the second row, preventing the desktop columns from becoming too
+             * narrow on phones or tablets in portrait orientation.
+             */
+            body {
+                padding-right: 12px;
+                padding-left: 12px;
+            }
+
+            .dashboard {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                grid-template-rows: minmax(0, 1.2fr) minmax(0, 0.8fr);
+                gap: 8px;
+            }
+
+            .universe-container {
+                grid-column: 1 / -1;
+                grid-row: 1;
+                width: min(100%, 550px, calc(65dvh - 120px));
+            }
+
+            .factor-panel--left,
+            .factor-panel--right {
+                grid-column: auto;
+                grid-row: 2;
+                width: 100%;
+                height: 100%;
+            }
+
+            .panel-heading {
+                padding: 12px 14px 10px;
+            }
+
+            .panel-content {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!--
+        Page header: identifies the application and describes the dashboard theme.
+        It remains outside the interactive grid so JavaScript can safely replace
+        only the side-panel content and factor-network markup stays stable.
+    -->
+    <header>
+        <h1>HAPPIOLOGY</h1>
+        <p>The Human Happiness Index & Well-Being Hub</p>
+    </header>
+
+    <!--
+        Main dashboard composition.
+        The left panel, center universe, and right panel share one grid. The
+        initially hidden asides are populated by script.js; each panel has a
+        stable id and aria-live region so content changes can be announced.
+    -->
+    <main class="dashboard" id="dashboard">
+        <aside class="factor-panel factor-panel--left" id="left-panel" aria-label="Factor details" aria-live="polite" hidden></aside>
+
+        <!--
+            Central radial universe.
+            Percentage-based CSS placement uses the 550-unit SVG and 550-pixel
+            viewBox coordinate system to keep lines and circular controls aligned.
+            The container is intentionally presentation-heavy while JavaScript
+            owns all dynamic content and interaction state.
+        -->
+        <div class="universe-container">
+            <!--
+                Visual connector network.
+                Each line ends at a factor position and carries the same data-factor
+                value as its matching button, allowing script.js to highlight one
+                relationship at a time. aria-hidden avoids duplicate screen-reader
+                announcements because the actual factor buttons carry the labels.
+            -->
+            <svg class="network-lines" viewBox="0 0 550 550" preserveAspectRatio="none" aria-hidden="true">
+                <line data-factor="economic" x1="275" y1="275" x2="275" y2="70" />
+                <line data-factor="psychological" x1="275" y1="275" x2="470" y2="165" />
+                <line data-factor="social" x1="275" y1="275" x2="430" y2="465" />
+                <line data-factor="biological" x1="275" y1="275" x2="120" y2="465" />
+                <line data-factor="ai" x1="275" y1="275" x2="80" y2="165" />
+            </svg>
+
+            <!--
+                Static visual core.
+                The star-like SVG and "Human Brain" label provide the central anchor;
+                they do not trigger JavaScript behavior. aria-hidden keeps the
+                decorative icon out of the accessibility tree.
+            -->
+            <div class="central-smile">
+                <svg class="smile-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12,2 L14.5,9.5 L22,12 L14.5,14.5 L12,22 L9.5,14.5 L2,12 L9.5,9.5 Z" />
+                </svg>
+                <div class="smile-text">Human Brain</div>
+            </div>
+
+            <!--
+                Interactive factor controls.
+                Each button's data-factor maps to a named entry in script.js's
+                factors object. aria-controls identifies the destination side panel;
+                aria-expanded and aria-pressed provide separate disclosure and
+                selection semantics that JavaScript updates with factor state.
+                The visible percentage is project-assigned metadata, not a causal claim.
+            -->
+            <button type="button" class="factor-btn factor-economic" data-factor="economic" aria-controls="right-panel" aria-expanded="false" aria-pressed="false">
+                Economic
+                <span class="factor-sub">35%</span>
+            </button>
+            <button type="button" class="factor-btn factor-psychological" data-factor="psychological" aria-controls="right-panel" aria-expanded="false" aria-pressed="false">
+                Psychological
+                <span class="factor-sub">25%</span>
+            </button>
+            <button type="button" class="factor-btn factor-social" data-factor="social" aria-controls="right-panel" aria-expanded="false" aria-pressed="false">
+                Social
+                <span class="factor-sub">20%</span>
+            </button>
+            <button type="button" class="factor-btn factor-biological" data-factor="biological" aria-controls="left-panel" aria-expanded="false" aria-pressed="false">
+                Biological
+                <span class="factor-sub">12%</span>
+            </button>
+            <button type="button" class="factor-btn factor-ai" data-factor="ai" aria-controls="left-panel" aria-expanded="false" aria-pressed="false">
+                AI Impact
+                <span class="factor-sub">8%</span>
+            </button>
+        </div>
+
+        <!--
+            Right-side companion panel.
+            This is initially hidden and is populated for economic, psychological,
+            and social factor selections; left-side factors use the opposite aside.
+        -->
+        <aside class="factor-panel factor-panel--right" id="right-panel" aria-label="Factor details" aria-live="polite" hidden></aside>
+    </main>
+
+    <!--
+        Application behavior loads after the complete HTML structure exists.
+        script.js caches these ids/classes, renders practice cards initially, and
+        replaces panel markup in response to factor and practice interactions.
+    -->
+    <script src="script.js"></script>
+
+</body>
+</html>
