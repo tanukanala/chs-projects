@@ -10,7 +10,8 @@ the page structure, content model, rendering logic, and interaction logic.
 
 1. The browser loads `index.html`, including the embedded layout and styles.
 2. `script.js` loads after the complete HTML structure.
-3. The top-left site menu provides Home, SignIn, About, and More options.
+3. The top-left site menu provides Home, About, and More options. About opens
+   an in-page dialog; More navigates to the Happiology+ site.
 4. `script.js` creates both everyday-practice panels.
 5. A factor button is activated by pointer hover, keyboard focus, or touch/click.
 6. The matching factor object supplies data for the panel.
@@ -29,12 +30,14 @@ The HTML has three main regions:
             aria-expanded="false">☰</button>
     <div id="siteMenuPanel" hidden>
         <a href="index.html">Home</a>
-        <a href="#signin" data-menu-action="signin">SignIn</a>
-        <a href="About.md">About</a>
-        <a href="docs/README.md">More</a>
+        <a href="#aboutContent" data-site-page="about">About</a>
+        <a href="https://tanukanala.github.io/chs-projects/Happiology+/">More</a>
     </div>
-    <p id="siteMenuStatus" role="status" hidden></p>
 </nav>
+
+<dialog id="siteContentDialog" aria-labelledby="aboutTitle">
+    <section id="aboutContent">About content</section>
+</dialog>
 
 <header>
     <!-- HAPPIOLOGY title and subtitle -->
@@ -91,11 +94,10 @@ The `<style>` block in `index.html` controls presentation:
 - `.factor-panel` supplies independent vertical scrolling and glass styling.
 - `.universe-container` creates a square percentage-based coordinate system.
 - `.factor-*` classes place each circular button in the radial layout.
-- `.site-menu` and `.site-menu-panel` position the four-option menu at the
-  top-left. Home returns to the dashboard, SignIn displays the backend
-  connection work-in-progress status, About opens the project overview, and
-  More opens the documentation index. The button updates `aria-expanded`;
-  Escape closes the menu/status and returns focus to the button.
+- `.site-menu` and `.site-menu-panel` position the three-option menu at the
+  top-left. Home returns to the dashboard, About opens a styled dialog, and
+  More navigates to the Happiology+ site. The button updates `aria-expanded`,
+  and Escape closes the menu or dialog.
 - `.network-lines line` draws the inactive dashed connectors.
 - `.network-lines line.is-active` changes the matching connector to a cyan,
   glowing, briefly blinking line.

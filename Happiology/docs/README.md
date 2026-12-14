@@ -15,8 +15,8 @@ It does not alter the production application.
 
 | Deliverable | Production code paths |
 |---|---|
-| Annotated source | HTML header/four-option site menu/dashboard/panels/universe structure; embedded CSS; equal-radius connector layout; `factors` and sourced chart data; `practices`; DOM caches; menu, practice, and chart rendering; factor state and rendering; pointer, keyboard, touch, focus, and Escape handlers |
-| Flowchart | Page initialization; Home/SignIn/About/More menu routes and Escape behavior; equal-gap factor network; factor activation by hover/focus/touch; same-factor guard; sourced chart rendering; practice restoration; left/right panel routing; active button/line state; close behavior; practice-card expansion |
+| Annotated source | HTML header/three-option site menu and About dialog/dashboard/panels/universe structure; embedded CSS; equal-radius connector layout; `factors` and sourced chart data; `practices`; DOM caches; menu, practice, and chart rendering; factor state and rendering; pointer, keyboard, touch, focus, and Escape handlers |
+| Flowchart | Page initialization; Home/About/More menu routes and Escape behavior; equal-gap factor network; factor activation by hover/focus/touch; same-factor guard; sourced chart rendering; practice restoration; left/right panel routing; active button/line state; close behavior; practice-card expansion |
 
 ## Project structure documented
 

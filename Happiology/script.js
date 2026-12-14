@@ -319,7 +319,7 @@ const factorButtons = [...document.querySelectorAll(".factor-btn")];
 const factorLines = [...document.querySelectorAll(".network-lines line")];
 const siteMenuToggle = document.getElementById("siteMenuToggle");
 const siteMenu = document.getElementById("siteMenuPanel");
-const siteMenuStatus = document.getElementById("siteMenuStatus");
+const siteContentDialog = document.getElementById("siteContentDialog");
 
 function setSiteMenuOpen(isOpen) {
     siteMenu.hidden = !isOpen;
@@ -328,24 +328,21 @@ function setSiteMenuOpen(isOpen) {
 }
 
 siteMenuToggle.addEventListener("click", () => {
-    siteMenuStatus.hidden = true;
     setSiteMenuOpen(siteMenu.hidden);
 });
 
-siteMenu.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", event => {
-        setSiteMenuOpen(false);
+siteMenu.querySelector('[data-site-page="about"]').addEventListener("click", event => {
+    event.preventDefault();
+    setSiteMenuOpen(false);
+    siteContentDialog.showModal();
+});
 
-        if (link.dataset.menuAction === "signin") {
-            event.preventDefault();
-            siteMenuStatus.textContent = "Connection to backend work in progress, try after some time";
-            siteMenuStatus.hidden = false;
-            siteMenuToggle.focus();
-            return;
-        }
+document.getElementById("siteContentClose").addEventListener("click", () => {
+    siteContentDialog.close();
+});
 
-        siteMenuStatus.hidden = true;
-    });
+siteContentDialog.addEventListener("close", () => {
+    siteMenuToggle.focus();
 });
 
 /*
@@ -669,9 +666,15 @@ dashboard.addEventListener("focusout", event => {
  */
 renderPracticePanels();
 
-// Escape closes the site menu and dismisses factor details.
+// Escape closes open navigation/content UI before dismissing factor details.
 document.addEventListener("keydown", event => {
     if (event.key !== "Escape") {
+        return;
+    }
+
+    if (siteContentDialog.open) {
+        event.preventDefault();
+        siteContentDialog.close();
         return;
     }
 
@@ -679,8 +682,6 @@ document.addEventListener("keydown", event => {
         setSiteMenuOpen(false);
         siteMenuToggle.focus();
     }
-
-    siteMenuStatus.hidden = true;
 
     if (openFactor) {
         closePanel();

@@ -8,13 +8,16 @@ flowchart TD
     D --> E[Render everyday-practice cards in left and right panels]
     E --> F{User action}
 
-    F -->|Open or close site menu| F1[Toggle Home, SignIn, About, More and ARIA state]
+    F -->|Open or close site menu| F1[Toggle Home, About, More and ARIA state]
     F1 --> F
     F -->|Escape with menu open| F2[Close menu and return focus to menu button]
     F2 --> F
-    F -->|Select SignIn| F3[Show backend connection work-in-progress status]
+    F -->|Select About| F3[Show About in accessible dialog]
     F3 --> F
-    F -->|Select Home, About, or More| F4[Open dashboard, project overview, or documentation index]
+    F -->|Select More| F4[Navigate to Happiology+ site]
+    F -->|Select Home| F5[Return to dashboard]
+    F3 -->|Escape with dialog open| F6[Close dialog and restore focus]
+    F6 --> F
     F -->|Activate a factor| G1{Input method}
 
     G1 -->|Non-touch pointer| G[Pointer enters factor button]

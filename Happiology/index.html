@@ -100,25 +100,73 @@
             display: none;
         }
 
-        .site-menu-status {
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 0;
-            width: min(280px, calc(100vw - 32px));
-            padding: 12px;
+        .site-content-dialog {
+            width: min(720px, calc(100vw - 32px));
+            max-height: 82vh;
+            max-height: 82dvh;
+            overflow-y: auto;
+            padding: clamp(24px, 5vw, 40px);
             border: 1px solid rgba(186, 230, 253, 0.9);
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.97);
-            color: #0369a1;
-            font-size: 0.85rem;
-            font-weight: 600;
-            box-shadow: 0 12px 28px rgba(30, 58, 138, 0.16);
-            -webkit-backdrop-filter: blur(16px);
-            backdrop-filter: blur(16px);
+            border-radius: 18px;
+            background: rgba(248, 251, 255, 0.98);
+            color: var(--text-main);
+            box-shadow: 0 20px 60px rgba(30, 58, 138, 0.24);
         }
 
-        .site-menu-status[hidden] {
-            display: none;
+        .site-content-dialog::backdrop {
+            background: rgba(15, 23, 42, 0.38);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+        }
+
+        .site-content-dialog h2 {
+            margin: 0 44px 14px 0;
+            color: var(--text-main);
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+        }
+
+        .site-content-dialog h3 {
+            margin: 20px 0 8px;
+            color: #0369a1;
+            font-size: 1rem;
+        }
+
+        .site-content-dialog p,
+        .site-content-dialog li {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        .site-content-dialog p {
+            margin-bottom: 12px;
+        }
+
+        .site-content-dialog ul {
+            padding-left: 1.25rem;
+        }
+
+        .site-content-dialog li + li {
+            margin-top: 8px;
+        }
+
+        .site-content-dialog a {
+            color: #0369a1;
+            font-weight: 600;
+        }
+
+        .site-content-dialog-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(186, 230, 253, 0.9);
+            border-radius: 50%;
+            background: #fff;
+            color: var(--text-main);
+            font-size: 1.25rem;
+            cursor: pointer;
         }
 
         .site-menu-panel a {
@@ -916,12 +964,27 @@
         <button type="button" class="site-menu-toggle" id="siteMenuToggle" aria-label="Open site menu" aria-controls="siteMenuPanel" aria-expanded="false">☰</button>
         <div class="site-menu-panel" id="siteMenuPanel" hidden>
             <a href="index.html">Home</a>
-            <a href="#signin" data-menu-action="signin">SignIn</a>
-            <a href="About.md">About</a>
-            <a href="docs/README.md">More</a>
+            <a href="#aboutContent" data-site-page="about">About</a>
+            <a href="https://tanukanala.github.io/chs-projects/Happiology+/">More</a>
         </div>
-        <p class="site-menu-status" id="siteMenuStatus" role="status" hidden></p>
     </nav>
+
+    <dialog class="site-content-dialog" id="siteContentDialog" aria-labelledby="aboutTitle">
+        <button type="button" class="site-content-dialog-close" id="siteContentClose" aria-label="Close content">&times;</button>
+        <section class="site-content-view" id="aboutContent">
+            <h2 id="aboutTitle">About HAPPIOLOGY</h2>
+            <p>HAPPIOLOGY is an educational dashboard exploring factors associated with happiness and everyday well-being.</p>
+            <h3>Explore five dimensions</h3>
+            <ul>
+                <li><strong>Economic (35%)</strong> — financial security, income, and life evaluation.</li>
+                <li><strong>Psychological (25%)</strong> — flourishing, resilience, and engagement.</li>
+                <li><strong>Social (20%)</strong> — connection, belonging, and community.</li>
+                <li><strong>Biological (12%)</strong> — sleep, health, and physical well-being.</li>
+                <li><strong>AI Impact (8%)</strong> — questions about technology and human well-being.</li>
+            </ul>
+            <p>The percentages are project-assigned index weights, not estimates of how much each factor causes happiness. Evidence charts show external measures separately and include source links and limitations.</p>
+        </section>
+    </dialog>
 
     <!--
         Page header: identifies the application and describes the dashboard theme.
