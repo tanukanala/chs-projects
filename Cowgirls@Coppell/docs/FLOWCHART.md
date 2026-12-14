@@ -3,46 +3,46 @@
 ```mermaid
 flowchart TD
     A[User opens index.html] --> B[Browser loads HTML and embedded CSS]
-    B --> C[Navigation is displayed with Events active]
+    B --> C[Navigation is displayed with Events active and menu closed]
     C --> D[Hero and Events panel are visible]
-    D --> E{User selects navigation link?}
+    D --> E{User action}
 
-    E -->|No| F[Portal remains on Events panel]
-    E -->|Yes| G[onclick calls switchTab with tab ID]
+    E -->|Press menu button| F[Open menu and update ARIA state]
+    F --> E
 
-    G --> H[Collect all elements having class tab-content]
-    H --> I[Remove active class from every tab-content]
-    I --> J[Collect all elements having class nav-link]
-    J --> K[Remove active class from every nav-link]
-    K --> L[Find document element with the supplied tab ID]
-    L --> M[Add active class to selected panel]
-    M --> N[Add active class to the clicked navigation link]
-    N --> O{Which tab was selected?}
+    E -->|Press Escape while menu is open| G[Close menu and return focus to menu button]
+    G --> E
 
-    O -->|events| P1[Display Upcoming Campus Events]
-    O -->|student-life| P2[Display Student Life and Organizations]
-    O -->|courses| P3[Display Academic Course Catalog]
+    E -->|Select a menu link| H[Read selected tab ID]
+    H --> I[Remove active state from all panels and links]
+    I --> J[Show selected panel and mark its menu link active]
+    J --> K[Close menu and update ARIA state]
+    K --> L{Which tab was selected?}
 
-    P1 --> Q[Update browser display]
-    P2 --> Q
-    P3 --> Q
-    Q --> R{User chooses another link?}
-    R -->|Yes| G
-    R -->|No| S[Display remains on selected tab]
+    L -->|events| M1[Display Upcoming Campus Events]
+    L -->|student-life| M2[Display Student Life and Organizations]
+    L -->|courses| M3[Display Academic Course Catalog]
+
+    M1 --> N[Update browser display]
+    M2 --> N
+    M3 --> N
+    N --> O{User chooses another action?}
+    O -->|Open menu| F
+    O -->|Select link| H
+    O -->|No| P[Display remains on selected tab]
 ```
 
 ## Algorithm description
 
-The actual executable workflow is the inline `switchTab(tabId)` function near the bottom of `index.html`.
+The actual executable workflow is the inline menu and tab-switching logic near the bottom of `index.html`.
 
 1. The browser loads the page and CSS.
-2. The Events panel and Events link start with the `active` class.
-3. A navigation link calls `switchTab` and passes `events`, `student-life`, or `courses`.
-4. The function removes `active` from all panels.
-5. The function removes `active` from all navigation links.
-6. The matching panel ID receives `active`, making it visible through `.tab-content.active`.
-7. The clicked link receives `active`, changing its visual state.
-8. The page remains on the selected tab until another link is chosen.
+2. The Events panel and Events link start active.
+3. The top-right menu button toggles the navigation panel and its ARIA state.
+4. Selecting Events, Student Life, or Course Catalog shows its corresponding panel, updates the active link, and closes the menu.
+5. Pressing Escape closes an open menu and returns focus to the menu button.
+6. CSS `.tab-content.active { display: block; }` makes only the selected panel visible.
+7. The page remains on the selected tab until another link is chosen.
 
 ## Important separation: `script.js`
 
@@ -54,4 +54,4 @@ The project also contains `script.js`, with intended workflows for:
 - toggling task completion, and
 - deleting tasks.
 
-However, `index.html` does not link to `script.js` and none of its required elements (`#announcementsContainer`, `.filter-btn`, `#taskForm`, or `#taskList`) are present.  Therefore, those functions are not part of the current browser workflow and are intentionally excluded from the flowchart of the actual application behavior.
+However, `index.html` does not link to `script.js` and none of its required elements (`#announcementsContainer`, `.filter-btn`, `#taskForm`, or `#taskList`) are present. Therefore, those functions are not part of the current browser workflow and are intentionally excluded from the flowchart of the actual application behavior.

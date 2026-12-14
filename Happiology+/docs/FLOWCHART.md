@@ -6,16 +6,23 @@ The flow chart below represents the actual behavior of `index.html`, including n
 flowchart TD
     A[Page opens] --> B[DOMContentLoaded event fires]
     B --> C[Find navigation elements and application views]
-    C --> D[Register view-switch, form-submit, and history-filter event handlers]
+    C --> D[Register menu, view-switch, form-submit, and history-filter handlers]
     D --> E{User action}
 
-    E -->|Select navigation link or logo| F[Read data-target view ID]
+    E -->|Press sandwich-menu button| M0[Toggle menu visibility and ARIA state]
+    M0 --> E
+
+    E -->|Press Escape while menu is open| M1[Close menu and return focus to menu button]
+    M1 --> E
+
+    E -->|Select menu link or logo| F[Read data-target view ID]
     F --> G[Hide all view containers]
-    G --> H[Show selected view]
-    H --> I[Remove active styling from navigation links]
-    I --> J{Selected view is Calendar?}
-    J -->|Yes| K[Load all saved history]
-    J -->|No| L[Do not change saved history]
+    G --> H[Show selected view and close menu]
+    H --> I[Update active menu item]
+    I --> J{Selected view}
+    J -->|More / calendar| K[Load all saved history]
+    J -->|SignIn| M2[Show backend connection work-in-progress message]
+    J -->|Home or About| L[Do not change saved history]
     K --> L
     L --> E
 

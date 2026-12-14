@@ -60,10 +60,35 @@
             display: block;
         }
 
+        .menu-toggle {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.4rem 0.75rem;
+            background: var(--chs-card);
+            color: var(--chs-red);
+            font-size: 1.5rem;
+            line-height: 1.2;
+            cursor: pointer;
+        }
+
         .nav-links {
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            right: 2rem;
+            min-width: 220px;
             display: flex;
-            gap: 20px;
-            align-items: center;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 4px;
+            padding: 0.5rem;
+            background: var(--chs-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgb(15 23 42 / 0.15);
+        }
+
+        .nav-links[hidden] {
+            display: none;
         }
 
         .nav-links a {
@@ -195,10 +220,11 @@
             <img src="cowboys-logo.png" alt="Coppell High School Cowboys Logo" class="school-logo">
             <span>Coppell High School</span>
         </div>
-        <div class="nav-links">
-            <a class="nav-link active" onclick="switchTab('events')">Events & Calendar</a>
-            <a class="nav-link" onclick="switchTab('student-life')">Student Life & Clubs</a>
-            <a class="nav-link" onclick="switchTab('courses')">Course Catalog</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-controls="main-menu" aria-expanded="false">☰</button>
+        <div class="nav-links" id="main-menu" hidden>
+            <a class="nav-link active" href="#events" data-tab="events" aria-current="page">Events & Calendar</a>
+            <a class="nav-link" href="#student-life" data-tab="student-life">Student Life & Clubs</a>
+            <a class="nav-link" href="#courses" data-tab="courses">Course Catalog</a>
         </div>
     </nav>
 
@@ -303,23 +329,54 @@
         <p>Texas TSA High School Webpage Design Competition Project (HP22001)</p>
     </footer>
 
-    <!-- JavaScript for Tab Switching -->
+    <!-- JavaScript for Menu and Tab Switching -->
     <script>
-        function switchTab(tabId) {
+        const menuToggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('main-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function setMenuOpen(isOpen) {
+            menu.hidden = !isOpen;
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            setMenuOpen(menu.hidden);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !menu.hidden) {
+                setMenuOpen(false);
+                menuToggle.focus();
+            }
+        });
+
+        function switchTab(tabId, clickedLink) {
+            const selectedTab = document.getElementById(tabId);
+            if (!selectedTab) return;
+
             // Hide all tab panels by removing the class that enables display.
             const tabs = document.querySelectorAll('.tab-content');
             tabs.forEach(tab => tab.classList.remove('active'));
 
-            // Clear visual selection from every navigation link.
-            const links = document.querySelectorAll('.nav-link');
-            links.forEach(link => link.classList.remove('active'));
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                link.removeAttribute('aria-current');
+            });
 
-            // Make the panel named by events, student-life, or courses visible.
-            document.getElementById(tabId).classList.add('active');
-
-            // Highlight only the navigation link that initiated this call.
-            event.currentTarget.classList.add('active');
+            selectedTab.classList.add('active');
+            clickedLink.classList.add('active');
+            clickedLink.setAttribute('aria-current', 'page');
+            setMenuOpen(false);
         }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                switchTab(link.dataset.tab, link);
+            });
+        });
     </script>
 
 </body>

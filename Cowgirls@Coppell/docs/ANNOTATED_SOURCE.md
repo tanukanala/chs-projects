@@ -2,7 +2,7 @@
 
 ## 1. Project purpose
 
-This project is a browser-only school portal.  `index.html` provides the complete user interface and is the production entry page; `script.js` contains a second, more feature-rich implementation for announcements and a student task list, but it is not linked by `index.html`.  Consequently, the currently executable JavaScript in the delivered page is the inline `switchTab(tabId)` function in `index.html`.
+This project is a browser-only school portal. `index.html` provides the complete user interface and is the production entry page; `script.js` contains a separate implementation for announcements and a student task list, but it is not linked by `index.html`. The live page's inline JavaScript handles the hamburger menu and switches among the existing content panels.
 
 The image `cowboys-logo.png` is referenced by the navigation bar.
 
@@ -23,20 +23,24 @@ The image `cowboys-logo.png` is referenced by the navigation bar.
 The CSS defines four page areas:
 
 1. **Red-and-navy color variables** (`--chs-red`, `--chs-dark`, `--chs-bg`, `--chs-card`) keep the school-style palette reusable.
-2. **Navigation bar** with a sticky position, school logo, and three text links.
+2. **Navigation bar** with a sticky position, school logo, and a top-right hamburger menu.
 3. **Hero and content areas** with a large heading and three card grids.
 4. **Footer** identifying Coppell ISD and the TSA project.
 
-The navigation markup demonstrates the only live page interaction:
+The navigation markup contains the menu toggle and links for each existing
+content panel:
 
 ```html
-<div class="nav-links">
-    <!-- Each link calls switchTab with the ID of one tab panel. -->
-    <a class="nav-link active" onclick="switchTab('events')">Events & Calendar</a>
-    <a class="nav-link" onclick="switchTab('student-life')">Student Life & Clubs</a>
-    <a class="nav-link" onclick="switchTab('courses')">Course Catalog</a>
+<button id="menuToggle" aria-controls="main-menu" aria-expanded="false">☰</button>
+<div class="nav-links" id="main-menu" hidden>
+    <a class="nav-link active" href="#events" data-tab="events">Events & Calendar</a>
+    <a class="nav-link" href="#student-life" data-tab="student-life">Student Life & Clubs</a>
+    <a class="nav-link" href="#courses" data-tab="courses">Course Catalog</a>
 </div>
 ```
+
+The menu is aligned to the top-right of the navigation bar. Its button toggles
+the panel, and Escape closes the panel and returns focus to the button.
 
 The three content panels use matching IDs and CSS classes:
 
@@ -77,43 +81,23 @@ The shared card layout is created with `.grid` and `.card`:
 
 ## 3. Actual live tab-switching algorithm
 
-The following inline script is at the bottom of `index.html` and is the JavaScript that the browser runs:
-
-```html
-<script>
-    function switchTab(tabId) {
-        // Find every element that represents a tab panel.
-        const tabs = document.querySelectorAll('.tab-content');
-
-        // Remove active from all panels so no panel remains visible.
-        tabs.forEach(tab => tab.classList.remove('active'));
-
-        // Find every top-navigation tab link.
-        const links = document.querySelectorAll('.nav-link');
-
-        // Remove active from all links so only the chosen link is highlighted.
-        links.forEach(link => link.classList.remove('active'));
-
-        // Display the panel whose id matches the argument passed by the link.
-        document.getElementById(tabId).classList.add('active');
-
-        // Highlight the specific navigation element that was clicked.
-        event.currentTarget.classList.add('active');
-    }
-</script>
-```
+The inline script listens for the menu toggle, Escape, and clicks on `.nav-link`.
+Each link's `data-tab` identifies its panel. `switchTab(tabId, clickedLink)`
+shows the selected panel, updates the active link and `aria-current`, and closes
+the menu. It receives the clicked link explicitly rather than relying on the
+browser's implicit global `event`.
 
 ### Logic walkthrough
 
-1. A user chooses a link in the navigation bar.
-2. `onclick` invokes `switchTab` with one of `events`, `student-life`, or `courses`.
+1. A user opens the hamburger menu and chooses Events & Calendar, Student Life & Clubs, or Course Catalog.
+2. The link's click handler invokes `switchTab` with the matching tab ID and link element.
 3. `querySelectorAll('.tab-content')` gathers all panels.
 4. Every panel has `active` removed, which makes it hidden because `.tab-content` has `display: none`.
 5. `querySelectorAll('.nav-link')` gathers all navigation links.
 6. Every link has `active` removed, clearing old red/highlight styling.
-7. `getElementById(tabId)` finds the matching panel and adds `active`.
-8. The clicked link receives `active`, completing the visual selection.
-9. CSS `.tab-content.active { display: block; }` makes only the selected panel visible.
+7. The matching panel and clicked link receive `active`; the link also receives `aria-current="page"`.
+8. The menu closes and CSS `.tab-content.active { display: block; }` makes only the selected panel visible.
+9. Escape also closes the menu and restores focus to its button.
 
 There is no network request, data model, route change, timer, or browser storage operation in this live workflow.
 

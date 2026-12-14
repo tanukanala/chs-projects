@@ -1,7 +1,27 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // --- 1. TAB SWITCHING LOGIC ---
-    const navTabs = document.querySelectorAll(".nav-tab, .logo");
+    // --- 1. MENU AND VIEW NAVIGATION ---
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("main-menu");
+    const navItems = document.querySelectorAll(".nav-item");
+    const navTabs = document.querySelectorAll(".nav-item, .logo");
     const views = document.querySelectorAll(".view-container");
+
+    function setMenuOpen(isOpen) {
+        menu.hidden = !isOpen;
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    }
+
+    menuToggle.addEventListener("click", () => {
+        setMenuOpen(menu.hidden);
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !menu.hidden) {
+            setMenuOpen(false);
+            menuToggle.focus();
+        }
+    });
 
     navTabs.forEach(tab => {
         tab.addEventListener("click", (e) => {
@@ -15,11 +35,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 targetView.style.display = "flex";
             }
 
-            // Update active styling on navigation tabs
-            navTabs.forEach(t => t.classList?.remove("active"));
-            if (tab.classList.contains("nav-tab")) {
+            navItems.forEach(item => item.classList.remove("active"));
+            if (tab.classList.contains("nav-item")) {
                 tab.classList.add("active");
             }
+
+            setMenuOpen(false);
 
             // If switching to calendar view, refresh the history list
             if (targetId === "calendar-view") {

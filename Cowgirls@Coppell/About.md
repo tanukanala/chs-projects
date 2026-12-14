@@ -20,8 +20,8 @@ life and clubs, and a course catalog in a single page.
 
 - **HTML5** defines the page structure and content.
 - **CSS3** provides the school-themed colors, responsive card grids, and tab
-  visibility and active-state styling.
-- **Vanilla JavaScript** powers the inline navigation tab switcher.
+  visibility, dropdown menu, and active-state styling.
+- **Vanilla JavaScript** powers the hamburger menu and navigation tab switcher.
 - **Static browser assets** include the referenced school logo image.
 
 The project has no framework, build system, server, database, external API, or
@@ -30,12 +30,12 @@ and task-list logic, but the live `index.html` does not load it.
 
 ## Functionality
 
-The page displays three content areas: **Events & Calendar**, **Student Life &
-Clubs**, and **Course Catalog**. Selecting a navigation link hides the other
-content panels, reveals the matching panel, and updates the active-link
-styling. The events panel is selected by default. The current live workflow is
-limited to switching among this prewritten content; it does not fetch or save
-data.
+The top-right hamburger menu opens navigation links for the three existing
+content areas: **Events & Calendar**, **Student Life & Clubs**, and **Course
+Catalog**. Selecting a link hides the other content panels, reveals the
+matching panel, updates the active-link styling, and closes the menu. The
+events panel is selected by default. The current live workflow is limited to
+switching among this prewritten content; it does not fetch or save data.
 
 ## Project documents
 

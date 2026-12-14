@@ -1,11 +1,11 @@
 # Happiology+ — Annotated Source Guide
 
-This document explains the project's actual source code for school-review purposes. It does not replace or modify the application. The runnable application consists of `index.html`; `script.js` is a separate JavaScript copy of the main inline logic. This guide distinguishes their small differences.
+This document explains the project's actual source code for school-review purposes. It does not replace or modify the application. The runnable application consists of `index.html` and the `script.js` file it loads.
 
 ## Project structure
 
-- `index.html` — layout, styling, page content, navigation, form, calendar, and the JavaScript that is actually loaded by the page.
-- `script.js` — standalone JavaScript implementation corresponding to the inline logic in `index.html`. It is not linked from the HTML as a `<script src="...">` file, so the browser does not execute this copy during normal use.
+- `index.html` — layout, styling, page content, sandwich menu, form, and calendar.
+- `script.js` — the JavaScript loaded by `index.html`; it handles menu navigation, form submission, and calendar history.
 - Browser `localStorage` — the only persistence mechanism. Entries remain in the browser under the key `happiologyEntries`; there is no server or database.
 
 ## 1. Document setup and interface structure
@@ -19,17 +19,20 @@ The CSS defines:
 - the header, navigation, hero, card, form, button, and footer layout;
 - a centered, responsive, column-based page.
 
-The `<body>` contains three main application views:
+The `<body>` contains four main application views:
 
 1. `tracker-view` — the daily check-in form.
 2. `calendar-view` — saved-entry history, initially hidden.
 3. `importance-view` — explanatory page content, initially hidden.
+4. `signin-view` — the backend connection status placeholder, initially hidden.
 
-Each view is a `<main class="view-container">`. CSS initially controls the tracker and inline HTML styles hide the other two. The footer is displayed below the main content.
+Each view is a `<main class="view-container">`. Inline HTML styles hide the non-home views initially. The footer is displayed below the main content.
 
-## 2. Navigation logic
+## 2. Sandwich menu and navigation
 
-The browser loads the application script after the DOM is ready:
+The header contains a sandwich-menu button (`menuToggle`) and a navigation panel
+(`main-menu`). `script.js` is loaded at the end of the document and registers
+its handlers after the DOM is ready:
 
 ```javascript
 document.addEventListener("DOMContentLoaded", () => {
@@ -39,24 +42,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
 This wait ensures that elements such as `dailyForm`, `calendarFilter`, and the view containers exist before JavaScript tries to find or change them.
 
-The script selects every element used for view navigation:
+The menu button toggles the panel's `hidden` state and updates its
+`aria-expanded` and `aria-label` attributes. Pressing Escape closes an open
+menu and returns keyboard focus to the button.
+
+The script selects the menu links and logo:
 
 ```javascript
-const navTabs = document.querySelectorAll(".nav-tab, .logo");
+const navTabs = document.querySelectorAll(".nav-item, .logo");
 const views = document.querySelectorAll(".view-container");
 ```
 
-`.nav-tab, .logo` includes the two text navigation links and the logo. For each one, it adds a click listener that:
+The menu routes its links as follows:
+
+- **Home** shows `tracker-view`.
+- **SignIn** shows `signin-view` and its message, “Connection to backend work in progress, try after some time”. It does not contact a backend.
+- **About** shows `importance-view`.
+- **More** shows `calendar-view`.
+- The Happiology+ logo also returns to `tracker-view`.
+
+For each link, the click handler:
 
 1. Calls `preventDefault()` to stop the link from performing normal navigation.
 2. Reads the clicked element's `data-target` attribute.
 3. Hides every view container by setting `display: none`.
 4. Shows the view with that ID by setting `display: flex`.
-5. Removes the `active` CSS class from every navigation element.
-6. Restores `active` only when the clicked element is a `.nav-tab`.
+5. Updates the active menu item.
+6. Closes the menu.
 7. Calls `loadCalendarHistory()` when the selected view is the calendar.
 
-The logo can switch to the tracker but is not marked as an active tab. The actual inline script includes a defensive check that verifies `targetView` exists before changing its style. The standalone `script.js` also contains this check.
+The logo can switch to the tracker but is not marked as an active menu item. A
+defensive check verifies that a target view exists before changing its style.
 
 ## 3. Daily check-in form
 
@@ -206,17 +222,8 @@ Opening or switching to the calendar view also calls `loadCalendarHistory()` wit
 
 The importance view is static HTML. It has headings and paragraphs explaining the project's stated themes: human recognition, automation and AI, autonomy, gratitude, flow state, and screen-free activity. It contains no JavaScript logic or data storage.
 
-## 6. Actual code relationship
+## 6. Script loading
 
-`index.html` contains an inline copy of the JavaScript. It is wrapped in `<script>...</script>` near the end of the document and is the copy that executes.
-
-The top-level `script.js` contains the same conceptual functions and event handlers. Its navigation block has an explicit guard:
-
-```javascript
-const targetView = document.getElementById(targetId);
-if (targetView) {
-    targetView.style.display = "flex";
-}
-```
-
-The inline copy also includes this guard. Because it is not linked by `index.html`, editing only `script.js` does not change what a browser displays or saves. There is no build system, package manifest, external framework, API call, or server-side code in the project.
+`index.html` loads `script.js` with `<script src="script.js"></script>` near the
+end of the document. There is no duplicate inline application script, package
+manifest, external framework, API call, or server-side code in the project.
