@@ -32,6 +32,21 @@ const factors = {
             ["Work security and technological change", "Unemployment can have persistent effects on life satisfaction, linking economic security with work and identity. Whether AI-related automation changes job security, income, or occupational identity is a project research question—not an established effect for every worker."]
         ],
         note: "The 35% is a project-assigned index weight, not the percentage of happiness caused by income or an estimate from the cited research.",
+        visual: {
+            type: "scatter",
+            title: "Income and life evaluation",
+            subtitle: "Selected countries, 2023 · PPP-adjusted GDP per person and 0–10 life evaluation",
+            note: "Higher income often accompanies higher life evaluation across countries, but this relationship is correlational—not proof that income alone causes happiness.",
+            source: "Our World in Data · World Happiness Report and World Bank data",
+            url: "https://ourworldindata.org/grapher/gdp-vs-happiness",
+            data: [
+                { label: "Afghanistan", gdp: 1984, satisfaction: 1.721, dx: 7, dy: 13 },
+                { label: "India", gdp: 8871, satisfaction: 4.054, dx: -25, dy: -9 },
+                { label: "Brazil", gdp: 19080, satisfaction: 6.272, dx: -28, dy: -9 },
+                { label: "Finland", gdp: 56052, satisfaction: 7.741, dx: -25, dy: -12 },
+                { label: "United States", gdp: 74352, satisfaction: 6.725, dx: -44, dy: 18 }
+            ]
+        },
         resources: [
             {
                 title: "Happiness Research Institute: WALY",
@@ -55,6 +70,21 @@ const factors = {
             ["Flow as a working cycle", "Some applied models describe struggle, release, flow, and recovery as phases around demanding work. Treat this as a practical framework rather than a universal sequence; measure engagement, challenge-skill fit, and recovery directly instead of inferring a neurochemical state."]
         ],
         note: "The PERMA and flow concepts help organize research questions; they do not replace validated measures of well-being or mental health.",
+        visual: {
+            type: "bars",
+            title: "Depression prevalence is not a happiness score",
+            subtitle: "Estimated adult depression prevalence, 2023",
+            unit: "Percent of adults",
+            scaleMax: 7,
+            note: "Depression is a mental-health condition, not the opposite of happiness. These population estimates describe one aspect of psychological health, not an individual's well-being.",
+            source: "World Health Organization · Depressive disorder",
+            url: "https://www.who.int/news-room/fact-sheets/detail/depression",
+            data: [
+                { label: "Men", value: 4.1, display: "4.1%", color: "#38bdf8" },
+                { label: "Adults overall", value: 5.2, display: "5.2%", color: "#8b5cf6" },
+                { label: "Women", value: 6.2, display: "6.2%", color: "#f472b6" }
+            ]
+        },
         resources: [
             {
                 title: "University of Pennsylvania: PERMA theory of well-being",
@@ -87,6 +117,20 @@ const factors = {
             ["Recognition and AI", "Feeling valued at work or in a community is a useful research dimension related to belonging and mattering. Whether automated feedback or reduced human collaboration weakens recognition is a hypothesis to test, not an established consequence of AI."]
         ],
         note: "Social capital is broader than any one measure. Track connection, trust, belonging, and perceived support separately where possible.",
+        visual: {
+            type: "bars",
+            title: "Loneliness affects people across age groups",
+            subtitle: "Estimated share experiencing loneliness",
+            unit: "Percent",
+            scaleMax: 20,
+            note: "The overall estimate and older-adult estimate refer to different population groups. Loneliness is a reported experience; it is not the same as living alone or having a small network.",
+            source: "World Health Organization · Social isolation and loneliness",
+            url: "https://www.who.int/teams/social-determinants-of-health/demographic-change-and-healthy-ageing/social-isolation-and-loneliness",
+            data: [
+                { label: "People worldwide", value: 16, display: "16% · about 1 in 6", color: "#fb7185" },
+                { label: "Older people", value: 11.8, display: "11.8%", color: "#f59e0b" }
+            ]
+        },
         resources: [
             {
                 title: "Harvard Kennedy School: Robert D. Putnam",
@@ -119,6 +163,22 @@ const factors = {
             ["Technology as a research question", "Whether work demands, surveillance, or automation-related anxiety disrupt sleep or health should be measured directly. These are possible pathways linking AI and biology, not established outcomes for all users."]
         ],
         note: "Heritability describes variation within studied populations, not an individual's destiny. The 12% is this project's factor weight, not a genetic estimate.",
+        visual: {
+            type: "bars",
+            title: "Recommended sleep varies by age",
+            subtitle: "Daily hours of sleep recommended by CDC guidance",
+            unit: "Minimum recommended hours",
+            scaleMax: 10,
+            note: "These are health recommendations, not measured sleep averages. CDC cites consensus guidance; individual needs and sleep quality also matter.",
+            source: "U.S. Centers for Disease Control and Prevention · About Sleep",
+            url: "https://www.cdc.gov/sleep/about/index.html",
+            data: [
+                { label: "Teens · 13–17", value: 8, display: "8–10 hours", color: "#a78bfa" },
+                { label: "Adults · 18–60", value: 7, display: "7+ hours", color: "#38bdf8" },
+                { label: "Adults · 61–64", value: 7, display: "7–9 hours", color: "#34d399" },
+                { label: "Adults · 65+", value: 7, display: "7–8 hours", color: "#fbbf24" }
+            ]
+        },
         resources: [
             {
                 title: "Greater Good: Well-being and longevity",
@@ -149,6 +209,22 @@ const factors = {
             ["Measure both risks and benefits", "Track AI exposure and purpose alongside job quality, autonomy, social connection, stress, and well-being over time. This can test whether different forms of adoption affect people differently."]
         ],
         note: "The 8% is a provisional project weight, not a causal contribution estimated by these sources.",
+        visual: {
+            type: "bars",
+            title: "Potential exposure is not job loss",
+            subtitle: "Share of employment potentially exposed to generative AI effects",
+            unit: "Percent of employment",
+            scaleMax: 15,
+            note: "ILO estimates model potential exposure, not observed automation or predicted unemployment. The study finds augmentation is more prevalent than full automation.",
+            source: "International Labour Organization · Working Paper 96 (2023)",
+            url: "https://www.ilo.org/publications/generative-ai-and-jobs-global-analysis-potential-effects-job-quantity-and",
+            data: [
+                { label: "Low-income · automation", value: 0.4, display: "0.4%", color: "#f87171" },
+                { label: "High-income · automation", value: 5.5, display: "5.5%", color: "#fb923c" },
+                { label: "Low-income · augmentation", value: 10.4, display: "10.4%", color: "#2dd4bf" },
+                { label: "High-income · augmentation", value: 13.4, display: "13.4%", color: "#60a5fa" }
+            ]
+        },
         resources: [
             {
                 title: "Happiness Research Institute: Work and well-being in the age of AI",
@@ -348,6 +424,86 @@ function selectFactor(factor) {
     });
 }
 
+function renderEvidenceChart(visual, factor) {
+    const chartId = `evidence-${factor}`;
+    const header = `
+        <div class="evidence-heading">
+            <p class="evidence-kicker">Research snapshot</p>
+            <h3 id="${chartId}-heading">${visual.title}</h3>
+            <p class="evidence-subtitle">${visual.subtitle}</p>
+        </div>`;
+    let chart;
+
+    if (visual.type === "scatter") {
+        const plot = { left: 42, right: 322, top: 20, bottom: 174 };
+        const x = value => plot.left + (
+            (Math.log10(value) - Math.log10(1500)) /
+            (Math.log10(80000) - Math.log10(1500))
+        ) * (plot.right - plot.left);
+        const y = value => plot.bottom - (value / 10) * (plot.bottom - plot.top);
+        const yTicks = [0, 5, 10].map(value => `
+            <line class="evidence-gridline" x1="${plot.left}" y1="${y(value)}" x2="${plot.right}" y2="${y(value)}" />
+            <text class="evidence-tick" x="${plot.left - 8}" y="${y(value) + 3}" text-anchor="end">${value}</text>
+        `).join("");
+        const xTicks = [
+            { value: 2000, label: "$2k" },
+            { value: 10000, label: "$10k" },
+            { value: 50000, label: "$50k" }
+        ].map(tick => `
+            <line class="evidence-gridline" x1="${x(tick.value)}" y1="${plot.top}" x2="${x(tick.value)}" y2="${plot.bottom}" />
+            <text class="evidence-tick" x="${x(tick.value)}" y="${plot.bottom + 16}" text-anchor="middle">${tick.label}</text>
+        `).join("");
+        const colors = ["#f97316", "#8b5cf6", "#06b6d4", "#10b981", "#ec4899"];
+        const points = visual.data.map((point, index) => `
+            <g>
+                <circle class="evidence-point" cx="${x(point.gdp)}" cy="${y(point.satisfaction)}" r="5" fill="${colors[index % colors.length]}">
+                    <title>${point.label}: GDP per capita $${Math.round(point.gdp).toLocaleString()}, life evaluation ${point.satisfaction.toFixed(2)} out of 10</title>
+                </circle>
+                <text class="evidence-point-label" x="${x(point.gdp) + point.dx}" y="${y(point.satisfaction) + point.dy}">${point.label}</text>
+            </g>
+        `).join("");
+        const dataList = visual.data.map(point => `
+            <li><strong>${point.label}</strong> · $${(point.gdp / 1000).toFixed(1)}k · ${point.satisfaction.toFixed(2)}/10</li>
+        `).join("");
+
+        chart = `
+            <svg class="evidence-scatter" viewBox="0 0 340 205" role="img" aria-labelledby="${chartId}-svg-title ${chartId}-svg-desc">
+                <title id="${chartId}-svg-title">${visual.title}</title>
+                <desc id="${chartId}-svg-desc">Scatterplot of five countries. The horizontal axis is log-scaled GDP per capita in purchasing-power-adjusted dollars; the vertical axis is average life evaluation from zero to ten. Points are observations, not a causal model.</desc>
+                ${yTicks}${xTicks}
+                <line class="evidence-axis" x1="${plot.left}" y1="${plot.top}" x2="${plot.left}" y2="${plot.bottom}" />
+                <line class="evidence-axis" x1="${plot.left}" y1="${plot.bottom}" x2="${plot.right}" y2="${plot.bottom}" />
+                ${points}
+                <text class="evidence-tick" x="${(plot.left + plot.right) / 2}" y="202" text-anchor="middle">GDP per capita · PPP-adjusted · log scale</text>
+                <text class="evidence-tick" transform="translate(11 98) rotate(-90)" text-anchor="middle">Life evaluation / 10</text>
+            </svg>
+            <ul class="evidence-data-list" aria-label="Values shown in chart">${dataList}</ul>`;
+    } else {
+        const bars = visual.data.map(item => {
+            const width = Math.min(100, Math.max(0, item.value / visual.scaleMax * 100));
+            return `
+                <li>
+                    <div class="evidence-bar-meta"><span>${item.label}</span><strong>${item.display}</strong></div>
+                    <div class="evidence-track" aria-hidden="true">
+                        <span class="evidence-fill" style="width: ${width}%; background: ${item.color};"></span>
+                    </div>
+                </li>`;
+        }).join("");
+
+        chart = `<ul class="evidence-bars" aria-label="${visual.unit}">${bars}</ul>`;
+    }
+
+    return `
+        <figure class="evidence-chart" aria-labelledby="${chartId}-heading">
+            ${header}
+            ${chart}
+            <p class="evidence-note">${visual.note}</p>
+            <figcaption class="evidence-source">
+                Source: <a href="${visual.url}" target="_blank" rel="noopener noreferrer">${visual.source}</a>
+            </figcaption>
+        </figure>`;
+}
+
 /*
  * Convert a factor data object into complete panel markup.
  * Sections and resources are mapped to semantic HTML in document order, while
@@ -376,6 +532,7 @@ function renderFactor(factor) {
         </div>
         <article class="panel-content">
             <h2 tabindex="-1">${details.title}</h2>
+            ${renderEvidenceChart(details.visual, factor)}
             <p class="panel-lead">${details.intro}</p>
             ${sections}
             <p class="panel-note"><strong>Research note:</strong> ${details.note}</p>

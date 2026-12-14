@@ -15,8 +15,8 @@ It does not alter the production application.
 
 | Deliverable | Production code paths |
 |---|---|
-| Annotated source | HTML header/dashboard/panels/universe structure; embedded CSS; `factors`; `practices`; DOM caches; practice rendering; factor state and rendering; pointer, keyboard, touch, focus, and Escape handlers |
-| Flowchart | Page initialization; factor activation by hover/focus/touch; same-factor guard; practice restoration; left/right panel routing; active button/line state; close behavior; practice-card expansion |
+| Annotated source | HTML header/dashboard/panels/universe structure; embedded CSS; `factors` and sourced chart data; `practices`; DOM caches; practice and chart rendering; factor state and rendering; pointer, keyboard, touch, focus, and Escape handlers |
+| Flowchart | Page initialization; factor activation by hover/focus/touch; same-factor guard; sourced chart rendering; practice restoration; left/right panel routing; active button/line state; close behavior; practice-card expansion |
 
 ## Project structure documented
 
@@ -25,6 +25,6 @@ It does not alter the production application.
 - `script.js`: factor/practice content, rendering, event handling, and state.
 - `Readme.md`: existing project overview and developer notes.
 
-The documentation was written from the existing source and does not introduce
-new application behavior or change the project weights, links, layout, or
-interaction logic.
+The documentation describes the current sources and application behavior.
+Charts use cited external measures and are not used to calculate the project
+weights.

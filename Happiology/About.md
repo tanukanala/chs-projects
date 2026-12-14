@@ -40,7 +40,10 @@ psychological, social, biological, or AI impact—highlights its connector and
 shows its explanatory research content in the corresponding side panel.
 Closing the panel, pressing Escape, or leaving the dashboard returns to the
 practice view. The layout adapts to smaller screens and respects the
-reduced-motion preference.
+reduced-motion preference. Each factor detail also includes a colorful,
+cited chart with factual data from Our World in Data, WHO, CDC, or ILO. The
+charts provide context; they do not calculate the project's factor weights or
+prove causation.
 
 ## Project documents
 

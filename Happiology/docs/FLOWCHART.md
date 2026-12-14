@@ -26,7 +26,8 @@ flowchart TD
     Q --> R[Read factors key]
     R --> S[Map sections and resources into HTML]
     S --> T[Choose left or right panel from details.side]
-    T --> U[Render factor title, weight, sections, caution, source, and links]
+    T --> T1[Render cited evidence chart from details.visual]
+    T1 --> U[Render factor title, project weight, sections, caution, source, and links]
     U --> V[Set openFactor and aria-expanded]
     V --> W[Factor detail is visible]
 
@@ -74,6 +75,8 @@ flowchart TD
 - `openFactor = null`: the left and right practice panels are displayed.
 - `openFactor = economic|psychological|social|biological|ai`: matching factor
   detail replaces one side panel.
+- Each factor detail includes a source-linked visual data chart. External
+  measures are presented separately from the project-assigned factor weights.
 - `expandedPractices.left/right = practice id|null`: controls disclosure within
   the practice cards for each side.
 - Each selected factor updates all matching button and connector states:

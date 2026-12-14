@@ -13,8 +13,10 @@ the page structure, content model, rendering logic, and interaction logic.
 3. `script.js` creates both everyday-practice panels.
 4. A factor button is activated by pointer hover, keyboard focus, or touch/click.
 5. The matching factor object supplies data for the panel.
-6. The selected button and SVG connector receive active states.
-7. Close, Escape, pointer exit, or focus exit restores the practice panels.
+6. A factor-specific evidence chart is rendered with a source link and
+   interpretation note.
+7. The selected button and SVG connector receive active states.
+8. Close, Escape, pointer exit, or focus exit restores the practice panels.
 
 ## `index.html` structure
 
@@ -82,8 +84,33 @@ The `<style>` block in `index.html` controls presentation:
 - The `@media (max-width: 850px)` rule changes the grid to a universe row
   above two narrower panel rows.
 - `@media (prefers-reduced-motion: reduce)` disables the active line animation.
+- `.evidence-chart` styles the source-linked bar and scatter visualizations
+  inside factor detail panels.
 
-No CSS or HTML behavior is modified by this documentation.
+## Evidence charts and source data
+
+Each factor object includes a `visual` record with a chart type, values,
+display labels, source URL, and an interpretation note. The rendering function
+builds a scatterplot for the Our World in Data income/life-evaluation snapshot
+and proportional bars for the WHO, CDC, and ILO measures. Values and units are
+displayed alongside each chart. The WHO depression visual is explicitly
+identified as a mental-health indicator, not a happiness score. CDC sleep
+values are recommendations, and ILO AI exposure values are modeled potential
+effects—not observed job losses.
+
+The charts provide context for the factor topics. They do not determine the
+project-assigned weights and do not claim that a correlation is causal. The
+economic chart uses selected 2023 country values from the cited Our World in
+Data dataset, which draws on World Happiness Report life-evaluation data and
+World Bank GDP-per-capita data.
+
+Sources shown in the factor panels:
+
+- [Our World in Data: life satisfaction vs. GDP per capita](https://ourworldindata.org/grapher/gdp-vs-happiness)
+- [WHO: depression](https://www.who.int/news-room/fact-sheets/detail/depression)
+- [WHO: social isolation and loneliness](https://www.who.int/teams/social-determinants-of-health/demographic-change-and-healthy-ageing/social-isolation-and-loneliness)
+- [CDC: About Sleep](https://www.cdc.gov/sleep/about/index.html)
+- [ILO: Generative AI and Jobs](https://www.ilo.org/publications/generative-ai-and-jobs-global-analysis-potential-effects-job-quantity-and)
 
 ## `script.js` — annotated copy
 
@@ -104,6 +131,7 @@ const sourceUrl =
  * The object key is matched to the button and connector data-factor value.
  * side chooses the left or right aside.
  * sections stores ordered [heading, paragraph] pairs.
+ * visual stores a sourced chart specification and interpretation note.
  * resources stores external research records.
  */
 const factors = {
@@ -118,6 +146,15 @@ const factors = {
             // Remaining [heading, text] pairs explain the economic factor.
         ],
         note: "The 35% is a project-assigned index weight.",
+        visual: {
+            type: "scatter",
+            title: "Income and life evaluation",
+            source: "Our World in Data",
+            url: "https://ourworldindata.org/grapher/gdp-vs-happiness",
+            data: [
+                // Selected 2023 country observations with GDP and life evaluation.
+            ]
+        },
         resources: [
             {
                 title: "Happiness Research Institute: WALY",

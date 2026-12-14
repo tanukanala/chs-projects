@@ -15,6 +15,8 @@ The project is designed as a static website. It does not require a server-side f
 - Opens factor-specific research panels on the left or right of the dashboard.
 - Highlights the matching SVG connector line for the selected factor.
 - Displays project-assigned factor weights and research cautions.
+- Adds a colorful, source-linked evidence chart to each factor panel, with
+  separately labeled measures from Our World in Data, WHO, CDC, and ILO.
 - Provides links to external research resources.
 - Shows expandable everyday well-being practice cards.
 - Supports mouse hover, keyboard focus, touch activation, and Escape-to-close behavior.
@@ -113,10 +115,24 @@ Selecting a factor:
 3. Activates the selected factor button.
 4. Highlights the matching SVG connector.
 5. Reads the factor's data object.
-6. Renders the title, weight, introduction, sections, caution, source, and resource links.
-7. Places the content in the configured left or right panel.
+6. Renders a factor-specific evidence chart with its measure, date, limitations,
+   and source link.
+7. Renders the title, project weight, introduction, sections, caution, source,
+   and resource links.
+8. Places the content in the configured left or right panel.
 
-Factor weights represent project-assigned index categories. They are documented as project weights and not as statistically measured percentages of happiness caused by each factor.
+Factor weights represent project-assigned index categories. They are not
+statistically measured percentages of happiness caused by each factor. The
+charts use separate external measures and clearly identify their populations,
+years, units, and limitations; they do not validate or calculate those weights.
+
+### Evidence chart sources
+
+- [Our World in Data: life satisfaction vs. GDP per capita](https://ourworldindata.org/grapher/gdp-vs-happiness) — selected 2023 country observations.
+- [WHO: depression](https://www.who.int/news-room/fact-sheets/detail/depression) — adult prevalence estimates, including sex-specific rates, for 2023.
+- [WHO: social isolation and loneliness](https://www.who.int/teams/social-determinants-of-health/demographic-change-and-healthy-ageing/social-isolation-and-loneliness) — global and older-adult loneliness estimates.
+- [CDC: About Sleep](https://www.cdc.gov/sleep/about/index.html) — age-specific sleep recommendations.
+- [ILO: Generative AI and Jobs](https://www.ilo.org/publications/generative-ai-and-jobs-global-analysis-potential-effects-job-quantity-and) — modeled employment exposure estimates, published 2023.
 
 ### Desktop Interaction
 
@@ -165,6 +181,8 @@ Each entry in the `factors` object contains:
 - `sections`: Ordered `[heading, text]` pairs
 - `note`: Research caution or interpretation
 - `resources`: External research titles, URLs, and descriptions
+- `visual`: Chart type, source data values, displayed units, and interpretation
+  note for the factor's evidence graphic.
 - Optional `sourceLabel` and `sourceUrl` overrides
 
 If a factor has no custom source, JavaScript uses the page-wide `sourceUrl` and the default Our World in Data source label.
