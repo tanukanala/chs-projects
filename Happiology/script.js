@@ -319,6 +319,7 @@ const factorButtons = [...document.querySelectorAll(".factor-btn")];
 const factorLines = [...document.querySelectorAll(".network-lines line")];
 const siteMenuToggle = document.getElementById("siteMenuToggle");
 const siteMenu = document.getElementById("siteMenuPanel");
+const siteMenuStatus = document.getElementById("siteMenuStatus");
 
 function setSiteMenuOpen(isOpen) {
     siteMenu.hidden = !isOpen;
@@ -327,11 +328,24 @@ function setSiteMenuOpen(isOpen) {
 }
 
 siteMenuToggle.addEventListener("click", () => {
+    siteMenuStatus.hidden = true;
     setSiteMenuOpen(siteMenu.hidden);
 });
 
 siteMenu.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => setSiteMenuOpen(false));
+    link.addEventListener("click", event => {
+        setSiteMenuOpen(false);
+
+        if (link.dataset.menuAction === "signin") {
+            event.preventDefault();
+            siteMenuStatus.textContent = "Connection to backend work in progress, try after some time";
+            siteMenuStatus.hidden = false;
+            siteMenuToggle.focus();
+            return;
+        }
+
+        siteMenuStatus.hidden = true;
+    });
 });
 
 /*
@@ -665,6 +679,8 @@ document.addEventListener("keydown", event => {
         setSiteMenuOpen(false);
         siteMenuToggle.focus();
     }
+
+    siteMenuStatus.hidden = true;
 
     if (openFactor) {
         closePanel();

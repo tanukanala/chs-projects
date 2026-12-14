@@ -38,9 +38,10 @@ sides of a central graphic. Users can expand a practice to read its explanation
 and research link. Activating one of five factor controls—economic,
 psychological, social, biological, or AI impact—highlights its connector and
 shows its explanatory research content in the corresponding side panel.
-The top-left menu links to Home, About, the developer guide, and project
-documentation, including the annotated source and flowcharts. All five network
-bubbles are placed at a common radius so their connector gaps match.
+The top-left menu has the same four options as Happiology+: Home, SignIn,
+About, and More. SignIn displays the backend-work-in-progress message; About
+opens this project overview, and More opens the documentation index. All five
+network bubbles are placed at a common radius so their connector gaps match.
 Closing the panel, pressing Escape, or leaving the dashboard returns to the
 practice view. The layout adapts to smaller screens and respects the
 reduced-motion preference. Each factor detail also includes a colorful,

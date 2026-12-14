@@ -10,7 +10,7 @@ the page structure, content model, rendering logic, and interaction logic.
 
 1. The browser loads `index.html`, including the embedded layout and styles.
 2. `script.js` loads after the complete HTML structure.
-3. The top-left site menu provides links to the project and its documentation.
+3. The top-left site menu provides Home, SignIn, About, and More options.
 4. `script.js` creates both everyday-practice panels.
 5. A factor button is activated by pointer hover, keyboard focus, or touch/click.
 6. The matching factor object supplies data for the panel.
@@ -28,12 +28,12 @@ The HTML has three main regions:
     <button id="siteMenuToggle" aria-controls="siteMenuPanel"
             aria-expanded="false">☰</button>
     <div id="siteMenuPanel" hidden>
-        <a href="About.md">About the project</a>
-        <a href="Readme.md">Developer guide</a>
-        <a href="docs/README.md">Documentation index</a>
-        <a href="docs/ANNOTATED_SOURCE_CODE.md">Annotated source</a>
-        <a href="docs/FLOWCHART.md">Flowcharts</a>
+        <a href="index.html">Home</a>
+        <a href="#signin" data-menu-action="signin">SignIn</a>
+        <a href="About.md">About</a>
+        <a href="docs/README.md">More</a>
     </div>
+    <p id="siteMenuStatus" role="status" hidden></p>
 </nav>
 
 <header>
@@ -91,8 +91,11 @@ The `<style>` block in `index.html` controls presentation:
 - `.factor-panel` supplies independent vertical scrolling and glass styling.
 - `.universe-container` creates a square percentage-based coordinate system.
 - `.factor-*` classes place each circular button in the radial layout.
-- `.site-menu` and `.site-menu-panel` position the documentation menu at the
-  top-left; its button updates `aria-expanded` and Escape returns focus to it.
+- `.site-menu` and `.site-menu-panel` position the four-option menu at the
+  top-left. Home returns to the dashboard, SignIn displays the backend
+  connection work-in-progress status, About opens the project overview, and
+  More opens the documentation index. The button updates `aria-expanded`;
+  Escape closes the menu/status and returns focus to the button.
 - `.network-lines line` draws the inactive dashed connectors.
 - `.network-lines line.is-active` changes the matching connector to a cyan,
   glowing, briefly blinking line.

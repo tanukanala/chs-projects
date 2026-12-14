@@ -13,7 +13,10 @@ flowchart TD
     E -->|Press Escape while menu is open| G[Close menu and return focus to menu button]
     G --> E
 
-    E -->|Select a menu link| H[Read selected tab ID]
+    E -->|Select Home| H0[Open index.html with Events as the default panel]
+    H0 --> D
+
+    E -->|Select a content tab| H[Read selected tab ID]
     H --> I[Remove active state from all panels and links]
     I --> J[Show selected panel and mark its menu link active]
     J --> K[Close menu and update ARIA state]
@@ -28,7 +31,8 @@ flowchart TD
     M3 --> N
     N --> O{User chooses another action?}
     O -->|Open menu| F
-    O -->|Select link| H
+    O -->|Select Home| H0
+    O -->|Select content tab| H
     O -->|No| P[Display remains on selected tab]
 ```
 
@@ -39,10 +43,11 @@ The actual executable workflow is the inline menu and tab-switching logic near t
 1. The browser loads the page and CSS.
 2. The Events panel and Events link start active.
 3. The top-right menu button toggles the navigation panel and its ARIA state.
-4. Selecting Events, Student Life, or Course Catalog shows its corresponding panel, updates the active link, and closes the menu.
-5. Pressing Escape closes an open menu and returns focus to the menu button.
-6. CSS `.tab-content.active { display: block; }` makes only the selected panel visible.
-7. The page remains on the selected tab until another link is chosen.
+4. Selecting Home reloads `index.html`, where the Events panel is selected by default.
+5. Selecting Events, Student Life, or Course Catalog shows its corresponding panel, updates the active link, and closes the menu.
+6. Pressing Escape closes an open menu and returns focus to the menu button.
+7. CSS `.tab-content.active { display: block; }` makes only the selected panel visible.
+8. The page remains on the selected tab until another link is chosen.
 
 ## Important separation: `script.js`
 

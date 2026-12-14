@@ -12,8 +12,9 @@ The project is designed as a static website. It does not require a server-side f
   - Social
   - Biological
   - AI Impact
-- Provides a top-left navigation menu with links to the project overview,
-  developer guide, annotated source, and flowcharts.
+- Provides a top-left menu with Home, SignIn, About, and More, matching the
+  Happiology+ menu. SignIn displays the backend-work-in-progress message;
+  About opens the project overview, and More opens the documentation index.
 - Opens factor-specific research panels on the left or right of the dashboard.
 - Highlights the matching SVG connector line for the selected factor.
 - Uses a common radial distance for all factor bubbles so the connector gaps

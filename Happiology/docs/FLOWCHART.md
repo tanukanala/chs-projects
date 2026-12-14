@@ -8,10 +8,13 @@ flowchart TD
     D --> E[Render everyday-practice cards in left and right panels]
     E --> F{User action}
 
-    F -->|Open or close site menu| F1[Toggle documentation links and ARIA state]
+    F -->|Open or close site menu| F1[Toggle Home, SignIn, About, More and ARIA state]
     F1 --> F
     F -->|Escape with menu open| F2[Close menu and return focus to menu button]
     F2 --> F
+    F -->|Select SignIn| F3[Show backend connection work-in-progress status]
+    F3 --> F
+    F -->|Select Home, About, or More| F4[Open dashboard, project overview, or documentation index]
     F -->|Activate a factor| G1{Input method}
 
     G1 -->|Non-touch pointer| G[Pointer enters factor button]

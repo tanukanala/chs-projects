@@ -30,12 +30,12 @@ and task-list logic, but the live `index.html` does not load it.
 
 ## Functionality
 
-The top-right hamburger menu opens navigation links for the three existing
-content areas: **Events & Calendar**, **Student Life & Clubs**, and **Course
-Catalog**. Selecting a link hides the other content panels, reveals the
-matching panel, updates the active-link styling, and closes the menu. The
-events panel is selected by default. The current live workflow is limited to
-switching among this prewritten content; it does not fetch or save data.
+The top-right hamburger menu includes **Home**, **Events & Calendar**,
+**Student Life & Clubs**, and **Course Catalog**. Home returns to `index.html`
+with the default Events panel selected. Selecting one of the three content
+links hides the other panels, reveals the matching panel, updates the
+active-link styling, and closes the menu. The current live workflow is limited
+to switching among this prewritten content; it does not fetch or save data.
 
 ## Project documents
 

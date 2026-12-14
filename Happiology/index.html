@@ -100,6 +100,27 @@
             display: none;
         }
 
+        .site-menu-status {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: min(280px, calc(100vw - 32px));
+            padding: 12px;
+            border: 1px solid rgba(186, 230, 253, 0.9);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.97);
+            color: #0369a1;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 12px 28px rgba(30, 58, 138, 0.16);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+        }
+
+        .site-menu-status[hidden] {
+            display: none;
+        }
+
         .site-menu-panel a {
             padding: 9px 11px;
             border-radius: 7px;
@@ -895,12 +916,11 @@
         <button type="button" class="site-menu-toggle" id="siteMenuToggle" aria-label="Open site menu" aria-controls="siteMenuPanel" aria-expanded="false">☰</button>
         <div class="site-menu-panel" id="siteMenuPanel" hidden>
             <a href="index.html">Home</a>
-            <a href="About.md">About the project</a>
-            <a href="Readme.md">Developer guide</a>
-            <a href="docs/README.md">Documentation index</a>
-            <a href="docs/ANNOTATED_SOURCE_CODE.md">Annotated source</a>
-            <a href="docs/FLOWCHART.md">Flowcharts</a>
+            <a href="#signin" data-menu-action="signin">SignIn</a>
+            <a href="About.md">About</a>
+            <a href="docs/README.md">More</a>
         </div>
+        <p class="site-menu-status" id="siteMenuStatus" role="status" hidden></p>
     </nav>
 
     <!--

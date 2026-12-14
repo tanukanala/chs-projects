@@ -33,14 +33,17 @@ content panel:
 ```html
 <button id="menuToggle" aria-controls="main-menu" aria-expanded="false">☰</button>
 <div class="nav-links" id="main-menu" hidden>
+    <a class="nav-link" href="index.html">Home</a>
     <a class="nav-link active" href="#events" data-tab="events">Events & Calendar</a>
     <a class="nav-link" href="#student-life" data-tab="student-life">Student Life & Clubs</a>
     <a class="nav-link" href="#courses" data-tab="courses">Course Catalog</a>
 </div>
 ```
 
-The menu is aligned to the top-right of the navigation bar. Its button toggles
-the panel, and Escape closes the panel and returns focus to the button.
+The menu is aligned to the top-right of the navigation bar. Home returns to
+`index.html`, where the default Events panel is active. The other links switch
+content panels. The menu button toggles the panel, and Escape closes it and
+returns focus to the button.
 
 The three content panels use matching IDs and CSS classes:
 
@@ -81,16 +84,17 @@ The shared card layout is created with `.grid` and `.card`:
 
 ## 3. Actual live tab-switching algorithm
 
-The inline script listens for the menu toggle, Escape, and clicks on `.nav-link`.
-Each link's `data-tab` identifies its panel. `switchTab(tabId, clickedLink)`
-shows the selected panel, updates the active link and `aria-current`, and closes
-the menu. It receives the clicked link explicitly rather than relying on the
+The inline script listens for the menu toggle, Escape, and clicks on
+`.nav-link[data-tab]`. Home follows its normal `index.html` link; each content
+tab's `data-tab` identifies its panel. `switchTab(tabId, clickedLink)` shows
+the selected panel, updates the active link and `aria-current`, and closes the
+menu. It receives the clicked link explicitly rather than relying on the
 browser's implicit global `event`.
 
 ### Logic walkthrough
 
-1. A user opens the hamburger menu and chooses Events & Calendar, Student Life & Clubs, or Course Catalog.
-2. The link's click handler invokes `switchTab` with the matching tab ID and link element.
+1. A user opens the hamburger menu and chooses Home, Events & Calendar, Student Life & Clubs, or Course Catalog.
+2. Home follows its `index.html` link and returns to the default Events view. Content-tab links invoke `switchTab` with the matching tab ID and link element.
 3. `querySelectorAll('.tab-content')` gathers all panels.
 4. Every panel has `active` removed, which makes it hidden because `.tab-content` has `display: none`.
 5. `querySelectorAll('.nav-link')` gathers all navigation links.
@@ -99,7 +103,8 @@ browser's implicit global `event`.
 8. The menu closes and CSS `.tab-content.active { display: block; }` makes only the selected panel visible.
 9. Escape also closes the menu and restores focus to its button.
 
-There is no network request, data model, route change, timer, or browser storage operation in this live workflow.
+Content-tab switching makes no network request and uses no data model, timer,
+or browser storage. Home reloads the same `index.html` entry point.
 
 ## 4. Standalone `script.js` — present but not loaded
 
