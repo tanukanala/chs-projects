@@ -10,19 +10,32 @@ the page structure, content model, rendering logic, and interaction logic.
 
 1. The browser loads `index.html`, including the embedded layout and styles.
 2. `script.js` loads after the complete HTML structure.
-3. `script.js` creates both everyday-practice panels.
-4. A factor button is activated by pointer hover, keyboard focus, or touch/click.
-5. The matching factor object supplies data for the panel.
-6. A factor-specific evidence chart is rendered with a source link and
+3. The top-left site menu provides links to the project and its documentation.
+4. `script.js` creates both everyday-practice panels.
+5. A factor button is activated by pointer hover, keyboard focus, or touch/click.
+6. The matching factor object supplies data for the panel.
+7. A factor-specific evidence chart is rendered with a source link and
    interpretation note.
-7. The selected button and SVG connector receive active states.
-8. Close, Escape, pointer exit, or focus exit restores the practice panels.
+8. The selected button and SVG connector receive active states.
+9. Close, Escape, pointer exit, or focus exit restores the practice panels.
 
 ## `index.html` structure
 
 The HTML has three main regions:
 
 ```html
+<nav class="site-menu" aria-label="Site navigation">
+    <button id="siteMenuToggle" aria-controls="siteMenuPanel"
+            aria-expanded="false">☰</button>
+    <div id="siteMenuPanel" hidden>
+        <a href="About.md">About the project</a>
+        <a href="Readme.md">Developer guide</a>
+        <a href="docs/README.md">Documentation index</a>
+        <a href="docs/ANNOTATED_SOURCE_CODE.md">Annotated source</a>
+        <a href="docs/FLOWCHART.md">Flowcharts</a>
+    </div>
+</nav>
+
 <header>
     <!-- HAPPIOLOGY title and subtitle -->
 </header>
@@ -78,6 +91,8 @@ The `<style>` block in `index.html` controls presentation:
 - `.factor-panel` supplies independent vertical scrolling and glass styling.
 - `.universe-container` creates a square percentage-based coordinate system.
 - `.factor-*` classes place each circular button in the radial layout.
+- `.site-menu` and `.site-menu-panel` position the documentation menu at the
+  top-left; its button updates `aria-expanded` and Escape returns focus to it.
 - `.network-lines line` draws the inactive dashed connectors.
 - `.network-lines line.is-active` changes the matching connector to a cyan,
   glowing, briefly blinking line.
@@ -86,6 +101,8 @@ The `<style>` block in `index.html` controls presentation:
 - `@media (prefers-reduced-motion: reduce)` disables the active line animation.
 - `.evidence-chart` styles the source-linked bar and scatter visualizations
   inside factor detail panels.
+- The factor bubble centers use a shared radial distance, keeping the visible
+  connector gaps equal.
 
 ## Evidence charts and source data
 

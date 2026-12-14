@@ -6,11 +6,17 @@ flowchart TD
     B --> C[Load script.js]
     C --> D[Cache dashboard, side panels, factor buttons, and SVG lines]
     D --> E[Render everyday-practice cards in left and right panels]
-    E --> F{How does user activate a factor?}
+    E --> F{User action}
 
-    F -->|Non-touch pointer| G[Pointer enters factor button]
-    F -->|Keyboard| H[Visible keyboard focus reaches factor button]
-    F -->|Touch or hover-none| I[User taps or clicks factor button]
+    F -->|Open or close site menu| F1[Toggle documentation links and ARIA state]
+    F1 --> F
+    F -->|Escape with menu open| F2[Close menu and return focus to menu button]
+    F2 --> F
+    F -->|Activate a factor| G1{Input method}
+
+    G1 -->|Non-touch pointer| G[Pointer enters factor button]
+    G1 -->|Keyboard| H[Visible keyboard focus reaches factor button]
+    G1 -->|Touch or hover-none| I[User taps or clicks factor button]
 
     G --> J[showFactor key]
     H --> J

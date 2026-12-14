@@ -12,8 +12,12 @@ The project is designed as a static website. It does not require a server-side f
   - Social
   - Biological
   - AI Impact
+- Provides a top-left navigation menu with links to the project overview,
+  developer guide, annotated source, and flowcharts.
 - Opens factor-specific research panels on the left or right of the dashboard.
 - Highlights the matching SVG connector line for the selected factor.
+- Uses a common radial distance for all factor bubbles so the connector gaps
+  have equal length.
 - Displays project-assigned factor weights and research cautions.
 - Adds a colorful, source-linked evidence chart to each factor panel, with
   separately labeled measures from Our World in Data, WHO, CDC, and ILO.

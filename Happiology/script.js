@@ -317,6 +317,22 @@ const panels = {
 };
 const factorButtons = [...document.querySelectorAll(".factor-btn")];
 const factorLines = [...document.querySelectorAll(".network-lines line")];
+const siteMenuToggle = document.getElementById("siteMenuToggle");
+const siteMenu = document.getElementById("siteMenuPanel");
+
+function setSiteMenuOpen(isOpen) {
+    siteMenu.hidden = !isOpen;
+    siteMenuToggle.setAttribute("aria-expanded", String(isOpen));
+    siteMenuToggle.setAttribute("aria-label", isOpen ? "Close site menu" : "Open site menu");
+}
+
+siteMenuToggle.addEventListener("click", () => {
+    setSiteMenuOpen(siteMenu.hidden);
+});
+
+siteMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => setSiteMenuOpen(false));
+});
 
 /*
  * Expansion state for practice cards and the currently open factor panel.
@@ -639,9 +655,18 @@ dashboard.addEventListener("focusout", event => {
  */
 renderPracticePanels();
 
-// Escape is a global keyboard shortcut for quickly dismissing factor details.
+// Escape closes the site menu and dismisses factor details.
 document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && openFactor) {
+    if (event.key !== "Escape") {
+        return;
+    }
+
+    if (!siteMenu.hidden) {
+        setSiteMenuOpen(false);
+        siteMenuToggle.focus();
+    }
+
+    if (openFactor) {
         closePanel();
     }
 });

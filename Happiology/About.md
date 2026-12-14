@@ -18,11 +18,11 @@ factors associated with happiness and everyday well-being practices.
 ## Technology stack
 
 - **HTML5** structures the dashboard, factor controls, detail panels, and
-  practice cards.
+  practice cards, and a site menu linking to project documentation.
 - **CSS3** supplies the responsive layout, visual design, factor placements,
-  connector-line effects, and reduced-motion behavior.
+  equal-gap connector lines, documentation menu, and reduced-motion behavior.
 - **Vanilla JavaScript** models factor and practice content, renders panels,
-  and manages interaction state.
+  and manages factor, practice, and accessible menu interactions.
 - **Inline SVG** draws the connectors between the central graphic and factor
   controls.
 - **Browser DOM and accessibility APIs** support mouse, keyboard, and touch
@@ -38,6 +38,9 @@ sides of a central graphic. Users can expand a practice to read its explanation
 and research link. Activating one of five factor controls—economic,
 psychological, social, biological, or AI impact—highlights its connector and
 shows its explanatory research content in the corresponding side panel.
+The top-left menu links to Home, About, the developer guide, and project
+documentation, including the annotated source and flowcharts. All five network
+bubbles are placed at a common radius so their connector gaps match.
 Closing the panel, pressing Escape, or leaving the dashboard returns to the
 practice view. The layout adapts to smaller screens and respects the
 reduced-motion preference. Each factor detail also includes a colorful,
