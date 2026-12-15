@@ -257,4 +257,6 @@ Toggle reverses `completed`; delete removes the array element at `index`.  Both 
 - The live portal does not display or accept announcements and tasks from `script.js`.
 - The live content is written directly into `index.html`.
 - No external API, database, build system, or framework is used.
-- `docs/ANNOTATED_INDEX.html` and `docs/ANNOTATED_SCRIPT.js` are separate annotated copies of the source for school review.  The original project files remain the production sources and are unchanged.
+- `docs/ANNOTATED_INDEX.html` is a review copy with detailed comments on the CSS design system, navigation markup, static content panels, and inline menu/tab logic. Its Home and logo paths are adjusted to work from the `docs` folder.
+- `docs/ANNOTATED_SCRIPT.js` is a review copy with comments explaining the sample data, DOM setup, category filtering, task form, localStorage operations, and list rendering. Its task and announcement features remain inactive because the production page does not load `script.js`.
+- The original `index.html` and `script.js` remain the project sources; annotation comments are confined to the documentation copies.

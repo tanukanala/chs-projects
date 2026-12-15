@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <!-- ANNOTATED SCHOOL-SUBMISSION COPY
-     This file mirrors index.html. It is documentation only; the project entry page
-     remains the original index.html. Comments are non-executable. -->
+     This file mirrors index.html's structure and behavior with paths adjusted
+     for the docs folder. The original index.html remains the project entry page.
+     Comments are non-executable. -->
 <html lang="en">
 <head>
+    <!-- UTF-8 keeps punctuation and symbols in the page readable. -->
     <meta charset="UTF-8">
+    <!-- Lets the responsive layout use the device's actual screen width. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coppell High School | Cowboys Portal</title>
     <style>
+        /* Centralized design tokens keep the school palette consistent. */
         :root {
             --chs-red: #990000;
             --chs-dark: #0f172a;
@@ -18,6 +22,7 @@
             --border: #e2e8f0;
         }
 
+        /* Reset browser defaults so spacing and font choices are predictable. */
         * {
             margin: 0;
             padding: 0;
@@ -44,6 +49,7 @@
             z-index: 100;
         }
 
+        /* The logo and school name stay together on the left of the bar. */
         .logo-area {
             display: flex;
             align-items: center;
@@ -53,6 +59,7 @@
             color: var(--chs-red);
         }
 
+        /* Keep the logo proportional while limiting its displayed height. */
         .school-logo {
             height: 45px;
             width: auto;
@@ -60,6 +67,7 @@
             display: block;
         }
 
+        /* The button is the single control for showing and hiding the menu. */
         .menu-toggle {
             border: 1px solid var(--border);
             border-radius: 6px;
@@ -71,6 +79,7 @@
             cursor: pointer;
         }
 
+        /* Position the dropdown below the sticky navigation bar. */
         .nav-links {
             position: absolute;
             top: calc(100% + 0.5rem);
@@ -87,6 +96,7 @@
             box-shadow: 0 8px 20px rgb(15 23 42 / 0.15);
         }
 
+        /* The HTML hidden attribute must suppress the menu's flex display. */
         .nav-links[hidden] {
             display: none;
         }
@@ -138,6 +148,7 @@
             padding: 0 1.5rem;
         }
 
+        /* Only the panel marked active is visible at a time. */
         .tab-content {
             display: none;
         }
@@ -154,6 +165,7 @@
             padding-left: 10px;
         }
 
+        /* Cards wrap into as many columns as fit the available screen width. */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -217,11 +229,15 @@
     <!-- Navigation Bar -->
     <nav>
         <div class="logo-area">
-            <img src="cowboys-logo.png" alt="Coppell High School Cowboys Logo" class="school-logo">
+            <!-- The logo asset is one level above this documentation copy. -->
+            <img src="../cowboys-logo.png" alt="Coppell High School Cowboys Logo" class="school-logo">
             <span>Coppell High School</span>
         </div>
+        <!-- aria-controls identifies the dropdown; aria-expanded mirrors its visibility. -->
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-controls="main-menu" aria-expanded="false">☰</button>
+        <!-- hidden makes the menu closed initially; data-tab links select in-page panels. -->
         <div class="nav-links" id="main-menu" hidden>
+            <!-- Home uses normal page navigation; it returns to the default Events panel. -->
             <a class="nav-link" href="../index.html">Home</a>
             <a class="nav-link active" href="#events" data-tab="events" aria-current="page">Events & Calendar</a>
             <a class="nav-link" href="#student-life" data-tab="student-life">Student Life & Clubs</a>
@@ -237,7 +253,7 @@
 
     <div class="container">
 
-        <!-- TAB 1: EVENTS & CALENDAR -->
+        <!-- Static event cards: their content is written directly in this HTML. -->
         <div id="events" class="tab-content active">
             <h2 class="section-title">📅 Upcoming Campus Events</h2>
             <div class="grid">
@@ -268,7 +284,7 @@
             </div>
         </div>
 
-        <!-- TAB 2: STUDENT LIFE & CLUBS -->
+        <!-- Organization cards appear when the matching menu link is selected. -->
         <div id="student-life" class="tab-content">
             <h2 class="section-title">⭐ Student Life & Organizations</h2>
             <div class="grid">
@@ -295,7 +311,7 @@
             </div>
         </div>
 
-        <!-- TAB 3: COURSE CATALOG -->
+        <!-- Course cards are a third static panel using the same reusable card styles. -->
         <div id="courses" class="tab-content">
             <h2 class="section-title">📚 Academic Course Catalog</h2>
             <div class="grid">
@@ -332,20 +348,24 @@
 
     <!-- JavaScript for Menu and Tab Switching -->
     <script>
+        // Cache the controls once so event handlers can reuse the same elements.
         const menuToggle = document.getElementById('menuToggle');
         const menu = document.getElementById('main-menu');
         const navLinks = document.querySelectorAll('.nav-link');
 
+        // Keep the visual hidden state and the button's accessibility state synchronized.
         function setMenuOpen(isOpen) {
             menu.hidden = !isOpen;
             menuToggle.setAttribute('aria-expanded', String(isOpen));
             menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
         }
 
+        // Clicking the button flips the current menu state.
         menuToggle.addEventListener('click', () => {
             setMenuOpen(menu.hidden);
         });
 
+        // Escape closes an open menu and returns keyboard focus to its controller.
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && !menu.hidden) {
                 setMenuOpen(false);
@@ -353,29 +373,36 @@
             }
         });
 
+        // Activate one content panel and make the matching link the current page.
         function switchTab(tabId, clickedLink) {
             const selectedTab = document.getElementById(tabId);
+            // Ignore an invalid target rather than hiding every panel.
             if (!selectedTab) return;
 
-            // Hide all tab panels by removing the class that enables display.
+            // Remove the visibility class from every panel before selecting one.
             const tabs = document.querySelectorAll('.tab-content');
             tabs.forEach(tab => tab.classList.remove('active'));
 
+            // Clear both visual selection and the screen-reader current-page state.
             navLinks.forEach(link => {
                 link.classList.remove('active');
                 link.removeAttribute('aria-current');
             });
 
+            // Show the requested panel and update its navigation link.
             selectedTab.classList.add('active');
             clickedLink.classList.add('active');
             clickedLink.setAttribute('aria-current', 'page');
             setMenuOpen(false);
         }
 
+        // Only links with data-tab represent in-page panel switches.
         navLinks.forEach(link => {
             link.addEventListener('click', event => {
+                // Let Home follow its regular href to reload the default page.
                 if (!link.dataset.tab) return;
 
+                // Keep the browser on this page and switch panels with JavaScript.
                 event.preventDefault();
                 switchTab(link.dataset.tab, link);
             });
