@@ -2,6 +2,8 @@
 
 The flow chart below represents the actual behavior of `index.html`, including navigation, form saving, local browser storage, calendar filtering, and history rendering.
 
+JPG export: [view or download the flowchart](./FLOWCHART.jpg).
+
 ```mermaid
 flowchart TD
     A[Page opens] --> B[DOMContentLoaded event fires]

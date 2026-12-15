@@ -1,5 +1,7 @@
 # Coppell High School Portal — Main Workflow Flowchart
 
+JPG export: [view or download the flowchart](./FLOWCHART.jpg).
+
 ```mermaid
 flowchart TD
     A[User opens index.html] --> B[Browser loads HTML and embedded CSS]

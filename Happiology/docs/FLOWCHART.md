@@ -1,5 +1,7 @@
 # HAPPIOLOGY — Main Workflow Flowchart
 
+JPG exports: [main workflow](./FLOWCHART.jpg) and [practice-card sub-flow](./PRACTICE_CARD_SUBFLOW.jpg).
+
 ```mermaid
 flowchart TD
     A[Browser loads index.html] --> B[Load embedded CSS and HTML structure]
