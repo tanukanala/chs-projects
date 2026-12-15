@@ -5,6 +5,8 @@
 - [Project overview](#project-overview)
 - [Technology stack](#technology-stack)
 - [Functionality](#functionality)
+- [Development approach](#development-approach)
+  - [Bugs and issues addressed](#bugs-and-issues-addressed)
 - [Project documents](#project-documents)
   - [Annotated source code](./docs/ANNOTATED_SOURCE_CODE.md)
   - [Flowcharts](./docs/FLOWCHART.md)
@@ -48,6 +50,17 @@ reduced-motion preference. Each factor detail also includes a colorful,
 cited chart with factual data from Our World in Data, WHO, CDC, or ILO. The
 charts provide context; they do not calculate the project's factor weights or
 prove causation.
+
+## Development approach
+
+The idea began as an interactive way to explain factors associated with happiness and connect them with everyday practices. Brainstorming emphasized a central factor map, practical cards, clear source links, and evidence from recognized public-health and labor organizations. The first implementation used HTML, CSS, vanilla JavaScript, and SVG so the dashboard could run without a server or framework. Research-backed charts were added to factor details, with cautions separating external measurements from the project's own weights. Browser interaction checks guided refinements to navigation, connector spacing, accessibility, and responsive behavior.
+
+### Bugs and issues addressed
+
+- Fixed menu visibility and wiring so the menu options appear and navigate as intended.
+- Replaced raw-document menu destinations with an in-page About dialog and the correct Happiology+ destination; removed SignIn from this informational site.
+- Adjusted factor-bubble placement to make the visible connector gaps consistent.
+- Matched the sandwich-menu icon color to the project's blue accent.
 
 ## Project documents
 
