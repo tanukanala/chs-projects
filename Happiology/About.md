@@ -53,7 +53,7 @@ prove causation.
 
 ## Development approach
 
-The idea began as an interactive way to explain factors associated with happiness and connect them with everyday practices. Brainstorming emphasized a central factor map, practical cards, clear source links, and evidence from recognized public-health and labor organizations. The first implementation used HTML, CSS, vanilla JavaScript, and SVG so the dashboard could run without a server or framework. Research-backed charts were added to factor details, with cautions separating external measurements from the project's own weights. Browser interaction checks guided refinements to navigation, connector spacing, accessibility, and responsive behavior.
+HAPPIOLOGY presents happiness through five influences—economic, psychological, social, biological, and AI—alongside everyday well-being practices. Brainstorming shaped that subject into a central factor network, where selecting a factor opens related explanations, practical ideas, and sources. The dashboard was built with HTML, CSS, vanilla JavaScript, and SVG, then each factor detail was supplemented with cited charts using public data from sources such as Our World in Data, WHO, CDC, and ILO. The evidence is framed as context, not as proof of causation or a calculation of the project's own factor weights. Later revisions focused on the site-specific menu, accessible About dialog, More link to Happiology+, and consistent spacing between the factor bubbles and their connectors.
 
 ### Bugs and issues addressed
 

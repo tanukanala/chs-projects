@@ -41,7 +41,7 @@ to switching among this prewritten content; it does not fetch or save data.
 
 ## Development approach
 
-The idea began as a single browser portal for Coppell High School events, student organizations, and course information. Brainstorming focused on a familiar menu, an Events landing view, and quick access to the existing content sections. The page was built with static HTML, CSS, and inline vanilla JavaScript, using reusable cards and responsive grids without a backend or framework. Navigation was wired so the selected panel, active menu link, and accessible menu state stay in sync. Code review also separated the live page workflow from the standalone `script.js` features so the documentation does not imply that unconnected features are active.
+Cowgirls@Coppell was organized as a single-page school portal for campus events, student organizations, and course information. Brainstorming kept the experience focused on those three existing content areas, with Events as the default view and a top-right menu for moving between them. The portal was implemented as static HTML and CSS with inline JavaScript that switches panels, updates the active link, and manages the menu's accessibility state. Home was added as a shortcut back to the default Events view, while Escape handling closes the menu and restores focus to its button. Source review showed that the separate `script.js` announcement and task features are not connected to the live page, so the project documentation and annotated copies distinguish them from the working portal.
 
 ### Bugs and issues addressed
 

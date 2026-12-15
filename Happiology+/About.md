@@ -53,7 +53,7 @@ a remote service.
 
 ## Development approach
 
-The idea began as a companion experience for turning well-being themes into a short daily reflection. Brainstorming shaped four emotion choices alongside gratitude, human connection, flow, optional screen-free time, and an offline reset note. The page was developed with static HTML, CSS, and vanilla JavaScript, using browser localStorage for check-ins and a calendar view to revisit them. SignIn remains a clear backend-in-progress notice rather than implying that authentication is available. Validation, storage, and history rendering were refined so users can submit complete entries and safely review them on the same device.
+Happiology+ applies the broader well-being topic to a personal daily check-in and reflection. The prompts evolved to cover gratitude, human connection, flow, optional screen-free time, and an offline reset; a later iteration added a required current-emotion choice with four emoji options. The page uses HTML, CSS, and vanilla JavaScript, with valid dated entries stored in browser `localStorage` rather than sent to a server. Its More view presents calendar history with date filtering, escaped entry content, and a “Not recorded” fallback for older entries without an emotion. The menu and documentation were refined to make the SignIn placeholder explicit and to explain the emotion selection, validation, storage, and history flow.
 
 ### Bugs and issues addressed
 
