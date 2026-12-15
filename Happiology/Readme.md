@@ -13,7 +13,8 @@ The project is designed as a static website. It does not require a server-side f
   - Biological
   - AI Impact
 - Provides a top-left menu with Home, About, and More. About opens an in-page
-  project overview; More navigates to the Happiology+ site.
+  project overview; More opens Dallas-area activity ideas and links to current
+  event, recreation, library, and volunteer directories.
 - Opens factor-specific research panels on the left or right of the dashboard.
 - Highlights the matching SVG connector line for the selected factor.
 - Uses a common radial distance for all factor bubbles so the connector gaps
@@ -24,9 +25,24 @@ The project is designed as a static website. It does not require a server-side f
 - Provides links to external research resources.
 - Shows expandable everyday well-being practice cards.
 - Supports mouse hover, keyboard focus, touch activation, and Escape-to-close behavior.
+- Offers community activity ideas with links to live local directories; event
+  schedules and availability are maintained by the organizers.
 - Uses accessible ARIA state attributes and live regions for dynamic content.
 - Adapts the layout for desktop, tablet, and mobile viewports.
 - Honors the user's reduced-motion preference.
+
+### Community activity resources
+
+The More menu offers activity ideas and links to schedules maintained by local
+organizations:
+
+- [Dallas Parks events calendar](https://www.dallasparks.org/calendar.aspx?CID=14)
+- [Dallas Public Library events](https://www.dallaslibrary.org/events)
+- [Dallas recreation centers](https://www.dallasparks.org/160/Recreation-Centers)
+- [Dallas-area volunteer opportunities](https://www.idealist.org/en/volunteer-in-dallas)
+
+Confirm dates, registration, cost, and accessibility details with each
+organizer; Happiology does not maintain or verify live listings.
 
 ## Technical Stack
 

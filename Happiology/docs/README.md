@@ -8,15 +8,15 @@ It does not alter the production application.
 1. [ANNOTATED_SOURCE_CODE.md](ANNOTATED_SOURCE_CODE.md) — reviewer-facing
    explanation of `index.html` and `script.js`, including an annotated reading
    of the JavaScript data, rendering, and interaction paths.
-2. [FLOWCHART.md](FLOWCHART.md) — Mermaid flowcharts for the main factor
-   workflow and everyday-practice disclosure workflow.
+2. [FLOWCHART.md](FLOWCHART.md) — Mermaid flowcharts and JPG exports for the
+   main factor workflow and everyday-practice disclosure workflow.
 
 ## Code paths described
 
 | Deliverable | Production code paths |
 |---|---|
-| Annotated source | HTML header/three-option site menu and About dialog/dashboard/panels/universe structure; embedded CSS; equal-radius connector layout; `factors` and sourced chart data; `practices`; DOM caches; menu, practice, and chart rendering; factor state and rendering; pointer, keyboard, touch, focus, and Escape handlers |
-| Flowchart | Page initialization; Home/About/More menu routes and Escape behavior; equal-gap factor network; factor activation by hover/focus/touch; same-factor guard; sourced chart rendering; practice restoration; left/right panel routing; active button/line state; close behavior; practice-card expansion |
+| Annotated source | HTML header/three-option site menu and About/community-activity dialog views/dashboard/panels/universe structure; embedded CSS; equal-radius connector layout; `factors` and sourced chart data; `practices`; DOM caches; menu, practice, and chart rendering; factor state and rendering; pointer, keyboard, touch, focus, and Escape handlers |
+| Flowchart | Page initialization; Home/About/More menu routes and Escape behavior; Dallas-area community activity directory links; equal-gap factor network; factor activation by hover/focus/touch; same-factor guard; sourced chart rendering; practice restoration; left/right panel routing; active button/line state; close behavior; practice-card expansion |
 
 ## Project structure documented
 

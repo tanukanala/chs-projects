@@ -13,8 +13,11 @@ flowchart TD
     B -->|Open menu| F{Choose menu item}
     F -->|Home| A
     F -->|About| G[Show accessible About dialog]
-    G --> B
-    F -->|More| H[Navigate to Happiology+]
+    G -->|Close button or Escape| B
+    F -->|More| H[Show community activity ideas and Dallas-area directories]
+    H -->|Open resource link| I[View current event or activity listings]
+    I --> H
+    H -->|Close button or Escape| B
 ```
 
 ## Practice-card sub-flow
@@ -40,6 +43,8 @@ flowchart TD
   the practice cards for each side.
 - Each selected factor updates all matching button and connector states:
   exactly one factor button and one SVG line may be active.
+- The More dialog links to external Dallas-area activity directories; event
+  dates and availability are maintained by the linked organizations.
 
 ## Code paths described
 

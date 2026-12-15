@@ -41,7 +41,9 @@ and research link. Activating one of five factor controls—economic,
 psychological, social, biological, or AI impact—highlights its connector and
 shows its explanatory research content in the corresponding side panel.
 The top-left menu provides Home, About, and More. About opens an in-page
-overview, while More navigates to the Happiology+ site. The site has no
+overview, while More opens community activity ideas and links to current Dallas
+parks, library, recreation-center, and volunteer listings. Dates and
+availability are maintained by the linked organizations. The site has no
 sign-in flow. All five network bubbles are placed at a common radius so their
 connector gaps match.
 Closing the panel, pressing Escape, or leaving the dashboard returns to the
@@ -53,12 +55,12 @@ prove causation.
 
 ## Development approach
 
-HAPPIOLOGY presents happiness through five influences—economic, psychological, social, biological, and AI—alongside everyday well-being practices. Brainstorming shaped that subject into a central factor network, where selecting a factor opens related explanations, practical ideas, and sources. The dashboard was built with HTML, CSS, vanilla JavaScript, and SVG, then each factor detail was supplemented with cited charts using public data from sources such as Our World in Data, WHO, CDC, and ILO. The evidence is framed as context, not as proof of causation or a calculation of the project's own factor weights. Later revisions focused on the site-specific menu, accessible About dialog, More link to Happiology+, and consistent spacing between the factor bubbles and their connectors.
+HAPPIOLOGY presents happiness through five influences—economic, psychological, social, biological, and AI—alongside everyday well-being practices. Brainstorming shaped that subject into a central factor network, where selecting a factor opens related explanations, practical ideas, and sources. The dashboard was built with HTML, CSS, vanilla JavaScript, and SVG, then each factor detail was supplemented with cited charts using public data from sources such as Our World in Data, WHO, CDC, and ILO. The evidence is framed as context, not as proof of causation or a calculation of the project's own factor weights. Later revisions focused on the accessible site menu, Dallas-area community activity resources, and consistent spacing between the factor bubbles and their connectors.
 
 ### Bugs and issues addressed
 
 - Fixed menu visibility and wiring so the menu options appear and navigate as intended.
-- Replaced raw-document menu destinations with an in-page About dialog and the correct Happiology+ destination; removed SignIn from this informational site.
+- Added in-page About and community-activity views to the menu; removed the cross-project destination and SignIn from this informational site.
 - Adjusted factor-bubble placement to make the visible connector gaps consistent.
 - Matched the sandwich-menu icon color to the project's blue accent.
 

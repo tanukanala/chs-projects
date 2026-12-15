@@ -2,8 +2,8 @@
 
 ## Purpose
 
-This document explains the original browser-based program without changing
-`index.html` or `script.js`. It is organized to let a school reviewer follow
+This document explains the browser-based program as implemented in
+`index.html` and `script.js`. It is organized to let a school reviewer follow
 the page structure, content model, rendering logic, and interaction logic.
 
 ## Runtime overview
@@ -11,7 +11,8 @@ the page structure, content model, rendering logic, and interaction logic.
 1. The browser loads `index.html`, including the embedded layout and styles.
 2. `script.js` loads after the complete HTML structure.
 3. The top-left site menu provides Home, About, and More options. About opens
-   an in-page dialog; More navigates to the Happiology+ site.
+   an in-page dialog; More opens community activity ideas and Dallas-area
+   event, recreation, library, and volunteer directories.
 4. `script.js` creates both everyday-practice panels.
 5. A factor button is activated by pointer hover, keyboard focus, or touch/click.
 6. The matching factor object supplies data for the panel.
@@ -31,12 +32,15 @@ The HTML has three main regions:
     <div id="siteMenuPanel" hidden>
         <a href="index.html">Home</a>
         <a href="#aboutContent" data-site-page="about">About</a>
-        <a href="https://tanukanala.github.io/chs-projects/Happiology+/">More</a>
+        <a href="#moreContent" data-site-page="more">More</a>
     </div>
 </nav>
 
 <dialog id="siteContentDialog" aria-labelledby="aboutTitle">
     <section id="aboutContent">About content</section>
+    <section id="moreContent" hidden>
+        <!-- Activity ideas and links to current Dallas-area directories -->
+    </section>
 </dialog>
 
 <header>
@@ -95,9 +99,11 @@ The `<style>` block in `index.html` controls presentation:
 - `.universe-container` creates a square percentage-based coordinate system.
 - `.factor-*` classes place each circular button in the radial layout.
 - `.site-menu` and `.site-menu-panel` position the three-option menu at the
-  top-left. Home returns to the dashboard, About opens a styled dialog, and
-  More navigates to the Happiology+ site. The button updates `aria-expanded`,
-  and Escape closes the menu or dialog.
+  top-left. Home returns to the dashboard, About opens the project overview,
+  and More opens activity ideas with links to current Dallas-area event and
+  activity directories. JavaScript displays the selected dialog section and
+  updates its accessible title. The button updates `aria-expanded`, and Escape
+  closes the menu or dialog.
 - `.network-lines line` draws the inactive dashed connectors.
 - `.network-lines line.is-active` changes the matching connector to a cyan,
   glowing, briefly blinking line.

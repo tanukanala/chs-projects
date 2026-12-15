@@ -320,6 +320,7 @@ const factorLines = [...document.querySelectorAll(".network-lines line")];
 const siteMenuToggle = document.getElementById("siteMenuToggle");
 const siteMenu = document.getElementById("siteMenuPanel");
 const siteContentDialog = document.getElementById("siteContentDialog");
+const siteContentViews = [...siteContentDialog.querySelectorAll(".site-content-view")];
 
 function setSiteMenuOpen(isOpen) {
     siteMenu.hidden = !isOpen;
@@ -331,10 +332,21 @@ siteMenuToggle.addEventListener("click", () => {
     setSiteMenuOpen(siteMenu.hidden);
 });
 
-siteMenu.querySelector('[data-site-page="about"]').addEventListener("click", event => {
-    event.preventDefault();
-    setSiteMenuOpen(false);
-    siteContentDialog.showModal();
+siteMenu.querySelectorAll("[data-site-page]").forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+        const contentView = siteContentViews.find(view => view.id === `${link.dataset.sitePage}Content`);
+        if (!contentView) {
+            throw new Error(`Missing content view for site menu page "${link.dataset.sitePage}".`);
+        }
+
+        siteContentViews.forEach(view => {
+            view.hidden = view !== contentView;
+        });
+        siteContentDialog.setAttribute("aria-labelledby", contentView.querySelector("h2").id);
+        setSiteMenuOpen(false);
+        siteContentDialog.showModal();
+    });
 });
 
 document.getElementById("siteContentClose").addEventListener("click", () => {

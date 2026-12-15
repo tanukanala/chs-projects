@@ -142,6 +142,39 @@
             margin-bottom: 12px;
         }
 
+        .site-content-view[hidden] {
+            display: none;
+        }
+
+        .community-resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .community-resource-card {
+            padding: 16px;
+            border: 1px solid rgba(186, 230, 253, 0.9);
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .community-resource-card h3 {
+            margin: 0 0 8px;
+        }
+
+        .community-resource-card p {
+            margin-bottom: 10px;
+        }
+
+        .community-resource-note {
+            padding: 12px 14px;
+            border-left: 3px solid #38bdf8;
+            border-radius: 6px;
+            background: #f0f9ff;
+        }
+
         .site-content-dialog ul {
             padding-left: 1.25rem;
         }
@@ -965,7 +998,7 @@
         <div class="site-menu-panel" id="siteMenuPanel" hidden>
             <a href="index.html">Home</a>
             <a href="#aboutContent" data-site-page="about">About</a>
-            <a href="https://tanukanala.github.io/chs-projects/Happiology+/">More</a>
+            <a href="#moreContent" data-site-page="more">More</a>
         </div>
     </nav>
 
@@ -983,6 +1016,33 @@
                 <li><strong>AI Impact (8%)</strong> — questions about technology and human well-being.</li>
             </ul>
             <p>The percentages are project-assigned index weights, not estimates of how much each factor causes happiness. Evidence charts show external measures separately and include source links and limitations.</p>
+        </section>
+        <section class="site-content-view" id="moreContent" hidden>
+            <h2 id="moreTitle">Find a community activity in Dallas</h2>
+            <p>Try a group activity that fits your interests, schedule, and comfort level. These are ideas and directories—not endorsements or a claim that every activity is currently available.</p>
+            <div class="community-resource-grid">
+                <article class="community-resource-card">
+                    <h3>Move and explore</h3>
+                    <p>Look for park walks, outdoor programs, and community events where neighbors can spend time together.</p>
+                    <a href="https://www.dallasparks.org/calendar.aspx?CID=14" target="_blank" rel="noopener noreferrer">Check the Dallas Parks events calendar</a>
+                </article>
+                <article class="community-resource-card">
+                    <h3>Learn and create</h3>
+                    <p>Explore library book groups, workshops, and other learning or creative programs.</p>
+                    <a href="https://www.dallaslibrary.org/events" target="_blank" rel="noopener noreferrer">Browse Dallas Public Library events</a>
+                </article>
+                <article class="community-resource-card">
+                    <h3>Join a recreation group</h3>
+                    <p>Dallas recreation centers list sports, fitness, youth, and active-adult programs at locations around the city.</p>
+                    <a href="https://www.dallasparks.org/160/Recreation-Centers" target="_blank" rel="noopener noreferrer">Find a Dallas recreation center</a>
+                </article>
+                <article class="community-resource-card">
+                    <h3>Volunteer together</h3>
+                    <p>Search local volunteer listings for a one-time event or an ongoing community project.</p>
+                    <a href="https://www.idealist.org/en/volunteer-in-dallas" target="_blank" rel="noopener noreferrer">Browse Dallas-area volunteer opportunities</a>
+                </article>
+            </div>
+            <p class="community-resource-note">Event dates, registration, costs, and accessibility details can change. Confirm current information with the organizer before you go.</p>
         </section>
     </dialog>
 
