@@ -55,6 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
         form.addEventListener("submit", function(event) {
             event.preventDefault();
 
+            const selectedEmotion = form.querySelector('input[name="emotion"]:checked');
+            const emotion = selectedEmotion ? selectedEmotion.value : "";
             const gratitude = document.getElementById("gratitude").value.trim();
             const recognition = document.getElementById("recognition").value.trim();
             const flow = document.getElementById("flow").value.trim();
@@ -62,8 +64,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const resetNote = document.getElementById("resetNote").value.trim();
 
             // Validate mandatory reflections
-            if (!gratitude || !recognition || !flow) {
-                alert("Please fill out the gratitude, human connection, and flow state fields before saving!");
+            if (!emotion || !gratitude || !recognition || !flow) {
+                alert("Please choose your current emotion and fill out the gratitude, human connection, and flow state fields before saving!");
                 return;
             }
 
@@ -74,6 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const newEntry = {
                 rawDate,
                 dateFormatted,
+                emotion,
                 gratitude,
                 recognition,
                 flow,
@@ -131,6 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <span>📅 ${entry.dateFormatted}</span>
                     <span style="color: #0284c7;">Screen-Free: ${entry.screenFree ? "Yes 🌿" : "No 💻"}</span>
                 </div>
+                <p style="margin-bottom: 5px;"><strong>Current emotion:</strong> ${entry.emotion ? escapeHTML(entry.emotion) : "Not recorded"}</p>
                 <p style="margin-bottom: 5px;"><strong>Gratitude:</strong> ${escapeHTML(entry.gratitude)}</p>
                 <p style="margin-bottom: 5px;"><strong>Human Connection:</strong> ${escapeHTML(entry.recognition)}</p>
                 <p style="margin-bottom: 5px;"><strong>Flow State:</strong> ${escapeHTML(entry.flow)}</p>

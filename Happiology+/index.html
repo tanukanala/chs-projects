@@ -155,6 +155,67 @@
             margin-bottom: 20px;
         }
 
+        .emotion-fieldset {
+            margin: 0 0 20px;
+            padding: 0;
+            border: 0;
+        }
+
+        .emotion-fieldset legend {
+            margin-bottom: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .emotion-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 10px;
+        }
+
+        .emotion-option {
+            display: flex;
+            min-height: 58px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            border: 2px solid var(--accent-border);
+            border-radius: 10px;
+            background: var(--card-bg);
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .emotion-option:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12), 0 0 14px rgba(56, 189, 248, 0.24);
+            transform: translateY(-1px);
+        }
+
+        .emotion-option:focus-within {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+
+        .emotion-option:has(input:checked) {
+            border-color: var(--accent-blue);
+            background: #f0f9ff;
+        }
+
+        .emotion-option input {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            accent-color: var(--accent-blue);
+        }
+
+        .emotion-emoji {
+            font-size: 1.55rem;
+            line-height: 1;
+        }
+
         label {
             display: block;
             font-weight: 600;
@@ -248,21 +309,46 @@
         <div class="tracker-container">
             <h2>✨ Today's Well-Being Check-In</h2>
             <form id="dailyForm">
+                <fieldset class="emotion-fieldset">
+                    <legend>1. How are you feeling right now?</legend>
+                    <div class="emotion-options">
+                        <label class="emotion-option" for="emotion-happy">
+                            <input type="radio" name="emotion" id="emotion-happy" value="Happy 😊" required>
+                            <span class="emotion-emoji" aria-hidden="true">😊</span>
+                            <span>Happy</span>
+                        </label>
+                        <label class="emotion-option" for="emotion-calm">
+                            <input type="radio" name="emotion" id="emotion-calm" value="Calm 😌" required>
+                            <span class="emotion-emoji" aria-hidden="true">😌</span>
+                            <span>Calm</span>
+                        </label>
+                        <label class="emotion-option" for="emotion-stressed">
+                            <input type="radio" name="emotion" id="emotion-stressed" value="Stressed 😟" required>
+                            <span class="emotion-emoji" aria-hidden="true">😟</span>
+                            <span>Stressed</span>
+                        </label>
+                        <label class="emotion-option" for="emotion-sad">
+                            <input type="radio" name="emotion" id="emotion-sad" value="Sad 😢" required>
+                            <span class="emotion-emoji" aria-hidden="true">😢</span>
+                            <span>Sad</span>
+                        </label>
+                    </div>
+                </fieldset>
                 <div class="form-group">
-                    <label for="gratitude">1. The Gratitude Anchor (3 things you're thankful for):</label>
+                    <label for="gratitude">2. The Gratitude Anchor (3 things you're thankful for):</label>
                     <textarea id="gratitude" rows="3" placeholder="1. Morning coffee... 2. A helpful friend... 3. Sunny weather..."></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="recognition">2. Human Connection Log (A compliment given or received):</label>
+                    <label for="recognition">3. Human Connection Log (A compliment given or received):</label>
                     <input type="text" id="recognition" placeholder="e.g., Thanked my classmate for helping me debug code">
                 </div>
                 <div class="form-group">
-                    <label for="flow">3. Flow State Activity (What helped you get in the zone today?):</label>
+                    <label for="flow">4. Flow State Activity (What helped you get in the zone today?):</label>
                     <input type="text" id="flow" placeholder="e.g., Sketching digital art for 45 minutes">
                 </div>
                 <div class="form-group checkbox-group">
                     <input type="checkbox" id="screenFree">
-                    <label for="screenFree" style="margin-bottom: 0; cursor: pointer;">4. Screen-Free Reset: Did you take an offline break today?</label>
+                    <label for="screenFree" style="margin-bottom: 0; cursor: pointer;">5. Screen-Free Reset: Did you take an offline break today?</label>
                 </div>
                 <div class="form-group" style="margin-top: 15px;">
                     <label for="resetNote">What offline activity did you do?</label>

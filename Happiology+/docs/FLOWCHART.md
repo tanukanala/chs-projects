@@ -26,19 +26,24 @@ flowchart TD
     K --> L
     L --> E
 
-    E -->|Submit daily check-in| M[Prevent normal form submission]
-    M --> N[Trim gratitude, recognition, and flow text]
-    N --> O[Read screen-free checkbox]
-    O --> P[Trim offline reset note]
-    P --> Q{Gratitude, recognition, and flow all filled?}
-    Q -->|No| R[Show required-fields alert]
-    R --> S[Do not save entry]
-    S --> E
+    E -->|Submit daily check-in| FORM0[Browser checks required emotion radio]
+    FORM0 --> FORM1{Emotion selected?}
+    FORM1 -->|No| FORM2[Show native required-choice prompt]
+    FORM2 --> E
+    FORM1 -->|Yes| M[Prevent normal form submission]
+    M --> N[Read selected current emotion]
+    N --> O[Trim gratitude, recognition, and flow text]
+    O --> P[Read screen-free checkbox]
+    P --> Q[Trim offline reset note]
+    Q --> R{Emotion, gratitude, recognition, and flow valid?}
+    R -->|No| S[Show required-fields alert]
+    S --> S1[Do not save entry]
+    S1 --> E
 
-    Q -->|Yes| T[Get current date and time]
+    R -->|Yes| T[Get current date and time]
     T --> U[Create UTC YYYY-MM-DD rawDate]
     U --> V[Create English formatted display date]
-    V --> W[Create entry object]
+    V --> W[Create entry object including emotion]
     W --> X[Use None recorded if reset note is blank]
     X --> Y[Read happiologyEntries from localStorage]
     Y --> Z{Saved JSON found?}
@@ -62,7 +67,7 @@ flowchart TD
     AL --> AM{Matching entries found?}
     AM -->|No| AN[Show no entries for date message]
     AM -->|Yes| AO[For each matching entry]
-    AO --> AP[Escape gratitude, recognition, flow, and reset text]
+    AO --> AP[Escape emotion, gratitude, recognition, flow, and reset text]
     AP --> AQ[Create and style a history card]
     AQ --> AR[Append card to history list]
     AR --> AO
@@ -81,15 +86,16 @@ flowchart TD
 
 1. The page initializes after `DOMContentLoaded` and registers navigation, form, date-filter, and show-all events.
 2. Navigation hides all `<main>` views and displays the selected view. Switching to the calendar immediately reloads history.
-3. A submitted check-in is rejected if gratitude, human connection, or flow state is blank after whitespace trimming.
-4. Valid check-ins are stored as objects in a browser-local JSON array named `happiologyEntries`. New entries are placed at the front.
-5. The calendar reads the full list, optionally filters it by exact `rawDate`, and creates one escaped HTML card per matching entry.
-6. Show All removes the date filter. There is no server synchronization or cross-browser persistence.
+3. The browser requires one of the four current-emotion radio options before dispatching a valid form submission.
+4. The submit handler rejects the entry if emotion, gratitude, human connection, or flow state is missing; gratitude, human connection, and flow are checked after whitespace trimming.
+5. Valid check-ins, including the selected emotion, are stored as objects in a browser-local JSON array named `happiologyEntries`. New entries are placed at the front.
+6. The calendar reads the full list, optionally filters it by exact `rawDate`, and creates one escaped HTML card per matching entry, including the emotion or “Not recorded” for older entries.
+7. Show All removes the date filter. There is no server synchronization or cross-browser persistence.
 
 ## Data path summary
 
 ```text
-Form controls
+Form controls, including current-emotion choice
     -> submit event handler
     -> validation
     -> entry object

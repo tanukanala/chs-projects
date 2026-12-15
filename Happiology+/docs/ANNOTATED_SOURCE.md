@@ -16,7 +16,9 @@ The CSS defines:
 
 - four color variables for the background, card, text, and accent palette;
 - global margin, padding, box sizing, and the font family;
-- the header, navigation, hero, card, form, button, and footer layout;
+- the header, navigation, hero, card, form, emotion choices, button, and footer
+  layout;
+- the emoji choice cards' subtle hover glow and visible keyboard-focus style;
 - a centered, responsive, column-based page.
 
 The `<body>` contains four main application views:
@@ -78,11 +80,19 @@ defensive check verifies that a target view exists before changing its style.
 
 The tracker form is the element `dailyForm`. It contains:
 
+- `emotion` — a required radio group with four labeled options: Happy 😊,
+  Calm 😌, Stressed 😟, and Sad 😢; the selected label and emoji are stored
+  together;
 - `gratitude` — a text area for grateful reflections;
 - `recognition` — a text input for human connection;
 - `flow` — a text input for a flow-state activity;
 - `screenFree` — a checkbox for an offline break;
 - `resetNote` — a text input for the offline activity.
+
+The emotion choices are radio inputs inside a `<fieldset>` with a `<legend>`,
+so assistive technology announces them as one question. The labels look like
+buttons; hovering adds a subtle blue glow, and keyboard focus receives a clear
+outline.
 
 The submit handler begins by preventing normal form submission:
 
@@ -90,9 +100,13 @@ The submit handler begins by preventing normal form submission:
 event.preventDefault();
 ```
 
-The handler trims whitespace from the three required text values and reads the checkbox as a Boolean:
+The browser first enforces the required radio selection. The handler then reads
+the selected emotion, trims whitespace from the three required text values,
+and reads the checkbox as a Boolean:
 
 ```javascript
+const selectedEmotion = form.querySelector('input[name="emotion"]:checked');
+const emotion = selectedEmotion ? selectedEmotion.value : "";
 const gratitude = document.getElementById("gratitude").value.trim();
 const recognition = document.getElementById("recognition").value.trim();
 const flow = document.getElementById("flow").value.trim();
@@ -102,16 +116,18 @@ const resetNote = document.getElementById("resetNote").value.trim();
 
 ### Required-field validation
 
-If any of gratitude, recognition, or flow is empty after trimming, the handler shows an alert and returns without saving:
+If the emotion is missing or any of gratitude, recognition, or flow is empty
+after trimming, the handler shows an alert and returns without saving:
 
 ```javascript
-if (!gratitude || !recognition || !flow) {
-    alert("Please fill out the gratitude, human connection, and flow state fields before saving!");
+if (!emotion || !gratitude || !recognition || !flow) {
+    alert("Please choose your current emotion and fill out the gratitude, human connection, and flow state fields before saving!");
     return;
 }
 ```
 
-The screen-free checkbox and reset-note text are optional. An empty reset note is converted to `"None recorded"` in the saved entry.
+The screen-free checkbox and reset-note text are optional. An empty reset note
+is converted to `"None recorded"` in the saved entry.
 
 ### Date and entry creation
 
@@ -120,12 +136,13 @@ The handler creates two representations of the current date:
 - `rawDate` comes from `now.toISOString().split("T")[0]` and uses the ISO string's UTC date in `YYYY-MM-DD` form.
 - `dateFormatted` uses `toLocaleDateString("en-US", ...)` to create text such as `"Dec 13, 2026"`.
 
-The entry object stores exactly these values and the entered check-in fields:
+The entry object stores exactly these date values and the entered check-in fields:
 
 ```javascript
 const newEntry = {
     rawDate,
     dateFormatted,
+    emotion,
     gratitude,
     recognition,
     flow,
@@ -192,13 +209,19 @@ For every retained entry, the script creates a `<div>`, applies inline card styl
 The displayed fields are:
 
 - formatted date;
+- current emotion, with `"Not recorded"` shown for older entries saved before
+  the emotion question was added;
 - screen-free status (`Yes` or `No`);
 - gratitude;
 - human connection;
 - flow state;
 - offline reset.
 
-User-entered text in gratitude, recognition, flow, and resetNote is passed through `escapeHTML()` before it is inserted. The date and screen-free label are generated from values saved by the application. Escape handling protects the card markup from text containing characters such as `<`, `>`, `&`, quotes, or apostrophes.
+The selected emotion and user-entered text in gratitude, recognition, flow, and
+resetNote are passed through `escapeHTML()` before they are inserted. The date
+and screen-free label are generated from values saved by the application.
+Escape handling protects the card markup from text containing characters such
+as `<`, `>`, `&`, quotes, or apostrophes.
 
 The escaping function replaces characters as follows:
 

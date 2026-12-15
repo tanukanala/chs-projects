@@ -33,10 +33,11 @@ There is no server, database, framework, external API, or build system.
 
 The sandwich menu is in the top-left of the header. Its items open:
 
-1. **Home:** the daily check-in, where users enter gratitude, human connection,
-   and a flow-state activity. They may also record a screen-free break and an
-   offline reset activity. The three text fields are required; valid entries
-   are saved in the browser and the form is cleared.
+1. **Home:** the daily check-in, where users choose their current emotion from
+   four emoji options, enter gratitude, human connection, and a flow-state
+   activity, and may record a screen-free break and offline reset. The emotion
+   and three text fields are required; valid entries are saved in the browser
+   and the form is cleared.
 2. **SignIn:** a placeholder view displays “Connection to backend work in
    progress, try after some time”; no backend connection is attempted.
 3. **About:** static project information describes the themes behind the
