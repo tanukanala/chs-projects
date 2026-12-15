@@ -21,12 +21,13 @@ The CSS defines:
 - the emoji choice cards' subtle hover glow and visible keyboard-focus style;
 - a centered, responsive, column-based page.
 
-The `<body>` contains four main application views:
+The `<body>` contains five main application views:
 
 1. `tracker-view` — the daily check-in form.
-2. `calendar-view` — saved-entry history, initially hidden.
-3. `importance-view` — explanatory page content, initially hidden.
-4. `signin-view` — the backend connection status placeholder, initially hidden.
+2. `signin-view` — the backend connection status placeholder, initially hidden.
+3. `calendar-view` — saved-entry history, initially hidden.
+4. `importance-view` — explanatory page content, initially hidden.
+5. `subscriptions-view` — a static Standard/Premium plan comparison, initially hidden.
 
 Each view is a `<main class="view-container">`. Inline HTML styles hide the non-home views initially. The footer is displayed below the main content.
 
@@ -61,6 +62,7 @@ The menu routes its links as follows:
 - **SignIn** shows `signin-view` and its message, “Connection to backend work in progress, try after some time”. It does not contact a backend.
 - **About** shows `importance-view`.
 - **More** shows `calendar-view`.
+- **Subscriptions** shows `subscriptions-view`, a display-only comparison of the two proposed plans.
 - The Happiology+ logo also returns to `tracker-view`.
 
 For each link, the click handler:
@@ -75,6 +77,12 @@ For each link, the click handler:
 
 The logo can switch to the tracker but is not marked as an active menu item. A
 defensive check verifies that a target view exists before changing its style.
+
+The subscription view is static HTML and CSS. Standard is displayed as free;
+Premium shows proposed pricing of $4.99/month and planned reminders and
+intelligent, non-diagnostic summaries of self-reported well-being trends.
+There are no purchase controls, payment processing, reminder scheduling, or
+summary-generation behavior.
 
 ## 3. Daily check-in form
 
@@ -245,7 +253,18 @@ Opening or switching to the calendar view also calls `loadCalendarHistory()` wit
 
 The importance view is static HTML. It has headings and paragraphs explaining the project's stated themes: human recognition, automation and AI, autonomy, gratitude, flow state, and screen-free activity. It contains no JavaScript logic or data storage.
 
-## 6. Script loading
+## 6. Subscriptions and pricing view
+
+`subscriptions-view` contains two informational plan cards. Its Premium price
+is explicitly marked as proposed, and the notice says the benefits are
+illustrative only. The view does not add menu-specific JavaScript, signup
+controls, payments, reminder behavior, or a health assessment; the existing
+generic `data-target` navigation displays it like the other static views.
+
+The proposed summaries are described as reflections of user-entered check-in
+trends, not medical diagnoses or advice.
+
+## 7. Script loading
 
 `index.html` loads `script.js` with `<script src="script.js"></script>` near the
 end of the document. There is no duplicate inline application script, package

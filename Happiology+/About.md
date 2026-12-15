@@ -20,9 +20,9 @@ entries in a calendar-style history.
 ## Technology stack
 
 - **HTML5** provides the application views, sandwich-menu navigation,
-  check-in form, and history content.
+  check-in form, history content, and static subscription-plan display.
 - **CSS3** is embedded in the page and styles the responsive layout, cards,
-  menu, form controls, and buttons.
+  menu, form controls, buttons, and plan cards.
 - **Vanilla JavaScript** in `script.js` handles menu navigation, form
   validation, entry creation, history filtering, rendering, and text escaping.
 - **Browser `localStorage`** stores check-in entries on the user's device under
@@ -47,13 +47,18 @@ The sandwich menu is in the top-left of the header. Its items open:
 4. **More:** calendar/history, where users can review saved check-ins, filter
    entries by date, or show all entries. User-entered text is escaped before
    it is added to the history page.
+5. **Subscriptions:** a display-only comparison of Standard and Premium
+   concepts. Standard is shown as free; the proposed Premium price is
+   $4.99/month and its reminders and intelligent, non-diagnostic summaries of
+   self-reported well-being trends are planned perks only. No subscription,
+   payment, reminder, or summary feature is active.
 
 Saved entries remain in the same browser's local storage; they are not sent to
 a remote service.
 
 ## Development approach
 
-Happiology+ applies the broader well-being topic to a personal daily check-in and reflection. The prompts evolved to cover gratitude, human connection, flow, optional screen-free time, and an offline reset; a later iteration added a required current-emotion choice with four emoji options. The page uses HTML, CSS, and vanilla JavaScript, with valid dated entries stored in browser `localStorage` rather than sent to a server. Its More view presents calendar history with date filtering, escaped entry content, and a “Not recorded” fallback for older entries without an emotion. The menu and documentation were refined to make the SignIn placeholder explicit and to explain the emotion selection, validation, storage, and history flow.
+Happiology+ applies the broader well-being topic to a personal daily check-in and reflection. The prompts evolved to cover gratitude, human connection, flow, optional screen-free time, and an offline reset; a later iteration added a required current-emotion choice with four emoji options. The page uses HTML, CSS, and vanilla JavaScript, with valid dated entries stored in browser `localStorage` rather than sent to a server. Its More view presents calendar history with date filtering, escaped entry content, and a “Not recorded” fallback for older entries without an emotion. The left menu now also includes a display-only subscription comparison, with proposed pricing and planned perks clearly marked as inactive. Documentation explains the SignIn placeholder, emotion validation and storage, history flow, and non-diagnostic boundaries of the proposed summary feature.
 
 ### Bugs and issues addressed
 
@@ -61,6 +66,7 @@ Happiology+ applies the broader well-being topic to a personal daily check-in an
 - Prevented incomplete submissions when required emotion or reflection fields are missing or blank.
 - Updated calendar cards to display saved emotions and to show “Not recorded” for older entries without that field.
 - Kept the SignIn menu item honest with the requested backend work-in-progress message instead of a nonfunctional sign-in flow.
+- Added a nonfunctional Standard/Premium plan display and labeled its proposed price and planned perks so they cannot be mistaken for active subscription features.
 
 ## Project documents
 
